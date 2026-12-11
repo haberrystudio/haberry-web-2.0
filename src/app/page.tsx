@@ -5,9 +5,11 @@ import { Footer } from "@/components/Footer";
 import { HeroCurtainReveal } from "@/components/HeroCurtainReveal";
 import { InteractiveGlobe } from "@/components/InteractiveGlobe";
 import { Navbar } from "@/components/Navbar";
+import { OurTeamSection } from "@/components/OurTeamSection";
 import { OurWorksSection } from "@/components/OurWorksSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { WhatWeMakeSection } from "@/components/WhatWeMakeSection";
 
 const CLIENT_ROW_ONE = [
   { id: "cadence", name: "CADENCE", style: "tracked-blue" },
@@ -374,6 +376,26 @@ export default function Home() {
         </div>
       </section>
       <section className="global-reach" aria-labelledby="global-reach-title">
+        <svg
+          className="global-reach-slope"
+          viewBox="0 0 1440 540"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="
+              M 148 0
+              H 1292
+              Q 1326 0 1334 32
+              L 1440 540
+              H 0
+              L 106 32
+              Q 114 0 148 0
+              Z
+            "
+            fill="#10314b"
+          />
+        </svg>
         <div className="global-reach-panel">
           <svg
             className="global-reach-cutout"
@@ -392,8 +414,13 @@ export default function Home() {
         }
       />
 
-      <section className="kasargode-agency" aria-labelledby="kasargode-agency-title">
+      <section
+        className="kasargode-agency"
+        id="about-us"
+        aria-labelledby="kasargode-agency-title"
+      >
         <div className="kasargode-agency-inner">
+          <span className="kasargode-eyebrow">About Us</span>
           <h2 id="kasargode-agency-title">
             Best Digital Marketing Agency in Kasargode, Kerala
           </h2>
@@ -416,266 +443,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="creative-mines" aria-labelledby="creative-mines-title">
-        <div className="creative-mines-inner">
-          {/* Decorative confetti dots */}
-          <span className="cm-dot cm-dot-1" aria-hidden="true" />
-          <span className="cm-dot cm-dot-2" aria-hidden="true" />
-          <span className="cm-dot cm-dot-3" aria-hidden="true" />
-          <span className="cm-dot cm-dot-4" aria-hidden="true" />
-          <span className="cm-dot cm-dot-5" aria-hidden="true" />
-          <span className="cm-dot cm-dot-6" aria-hidden="true" />
-
-          {/* Main 4-row pill & metaball collage */}
-          <div className="cm-collage">
-            <h2 id="creative-mines-title" className="sr-only">
-              Creative Minds Make This
-            </h2>
-
-            <svg
-              className="cm-collage-svg"
-              viewBox="0 0 760 430"
-              fill="none"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="cmBlueBody" x1="80" y1="40" x2="660" y2="340" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#0929f6" />
-                  <stop offset="100%" stopColor="#051fe3" />
-                </linearGradient>
-                <radialGradient id="cmPinkLeft" cx="28%" cy="55%" r="55%">
-                  <stop offset="0%" stopColor="#ff9b8b" />
-                  <stop offset="48%" stopColor="#d870a8" stopOpacity="0.55" />
-                  <stop offset="100%" stopColor="#0929f6" stopOpacity="0" />
-                </radialGradient>
-                <linearGradient id="cmRightCap" x1="520" y1="20" x2="682" y2="112" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#7c56e8" />
-                  <stop offset="55%" stopColor="#f38b7d" />
-                  <stop offset="100%" stopColor="#f6b29f" />
-                </linearGradient>
-                <linearGradient id="cmOrbGrad" x1="376" y1="138" x2="412" y2="176" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#a78bfa" />
-                  <stop offset="100%" stopColor="#3b36e8" />
-                </linearGradient>
-                <filter id="cmShadow" x="-10%" y="-10%" width="120%" height="125%">
-                  <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#0b1d52" floodOpacity="0.14" />
-                </filter>
-              </defs>
-
-              {/* Top-right coral/purple pill tail behind pickaxe */}
-              <rect x="504" y="18" width="176" height="94" rx="47" fill="url(#cmRightCap)" />
-
-              {/* Unified cobalt blue structural backing */}
-              <g filter="url(#cmShadow)">
-                <rect x="230" y="18" width="290" height="94" rx="47" fill="url(#cmBlueBody)" />
-                <rect x="74" y="112" width="380" height="90" rx="45" fill="url(#cmBlueBody)" />
-                <rect x="74" y="112" width="230" height="90" rx="45" fill="url(#cmPinkLeft)" />
-                <rect x="164" y="202" width="248" height="92" rx="46" fill="url(#cmBlueBody)" />
-                <rect x="304" y="306" width="258" height="92" rx="46" fill="url(#cmBlueBody)" />
-              </g>
-
-              {/* White peanut metaball connector in Row 2 */}
-              <path
-                d="M 334 114 C 356 114 366 130 392 130 C 414 130 434 128 434 157 C 434 186 414 184 392 184 C 366 184 356 200 334 200 C 312 200 306 182 306 157 C 306 132 312 114 334 114 Z"
-                fill="#ffffff"
-              />
-              <circle cx="394" cy="157" r="19" fill="url(#cmOrbGrad)" />
-
-              {/* Dashed curved arrow from Make This dot into Row 4 */}
-              <path
-                d="M 632 248 H 668 Q 694 248 694 274 V 326 Q 694 352 668 352 H 512"
-                stroke="#3748ea"
-                strokeWidth="1.4"
-                strokeDasharray="3.5 3.5"
-                strokeLinecap="round"
-              />
-              <circle cx="628" cy="248" r="7.5" fill="#fbbf24" />
-              <circle cx="628" cy="248" r="3.5" fill="#1e293b" />
-            </svg>
-
-            {/* Row 1: Creative white pill + Pickaxe badge */}
-            <div className="cm-pill cm-pill-creative" aria-hidden="true">
-              Creative
-            </div>
-
-            <div className="cm-badge cm-badge-pickaxe" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none">
-                <circle cx="32" cy="32" r="30" fill="#ffffff" />
-                <path d="M12 46c4-9 11-16 19-16 7 0 11 5 16 11 3 4 4 7 4 9H12Z" fill="#f59e0b" />
-                <path d="M22 48c3-7 8-12 14-12 4 0 8 4 11 12H22Z" fill="#d97706" />
-                <path d="M26 24l18 18" stroke="#475569" strokeWidth="4" strokeLinecap="round" />
-                <path d="M20 31c2-9 9-15 19-17l2 4c-7 3-12 8-15 15l-6-2Z" fill="#94a3b8" />
-                <circle cx="24" cy="18" r="2" fill="#fbbf24" />
-                <circle cx="31" cy="14" r="1.5" fill="#f59e0b" />
-              </svg>
-            </div>
-
-            {/* Row 2: Minds text + Green Problem/Solution speech bubble */}
-            <div className="cm-minds-text" aria-hidden="true">
-              Minds
-            </div>
-
-            <div className="cm-speech-bubble" aria-hidden="true">
-              <div className="cm-speech-pill">
-                <span className="cm-speech-dots">
-                  <i className="cm-sd-red" />
-                  <i className="cm-sd-green" />
-                </span>
-                <span className="cm-speech-labels">
-                  <strong>
-                    <span className="cm-bang">!</span> Problem
-                  </strong>
-                  <span>Solution</span>
-                </span>
-              </div>
-            </div>
-
-            {/* Row 3: Purple wheel badge + Make this white pill */}
-            <div className="cm-badge cm-badge-wheel" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="10" stroke="#ffffff" strokeWidth="2.4" />
-                <circle cx="24" cy="24" r="3" fill="#ffffff" />
-                <path
-                  d="M24 9v30M9 24h30M13.4 13.4l21.2 21.2M34.6 13.4 13.4 34.6"
-                  stroke="#ffffff"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
-
-            <div className="cm-pill cm-pill-makethis" aria-hidden="true">
-              Make this
-            </div>
-
-            {/* Row 4: Bottom trio badges */}
-            <div className="cm-trio-avatar" aria-hidden="true">
-              <Image src="/avatar-3.webp" alt="" width={140} height={140} />
-            </div>
-
-            <div className="cm-trio-green" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="12" stroke="#ffffff" strokeWidth="1.8" />
-                <circle cx="15" cy="17" r="3.2" fill="#ffffff" />
-              </svg>
-            </div>
-
-            <div className="cm-trio-arrow" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <path
-                  d="M30 14c-4.5 5.5-9.5 8.5-15 10 5.5 1.5 10.5 4.5 15 10"
-                  stroke="#2838eb"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-          </div>
-
-          {/* Monochrome client / partner strip */}
-          <ul className="cm-partners" aria-label="Platforms and partners">
-            <li>
-              <span className="cm-partner-icon">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.5 7.2 16 6l-1.4 3.2L12 6l-2.6 3.2L8 6 5.5 7.2 4 17h16l-1.5-9.8Z" />
-                </svg>
-              </span>
-              Shopify
-            </li>
-            <li className="cm-partner-serif">coursera</li>
-            <li className="cm-partner-stack">
-              <span>SKILL</span>
-              <span>SHARE.</span>
-            </li>
-            <li>
-              <span className="cm-partner-u">u</span> Udemy
-            </li>
-          </ul>
-
-          {/* Bottom 3-column metrics + rotary badge + CTA */}
-          <div className="cm-bottom-grid">
-            <div className="cm-stats-col">
-              <div className="cm-stat-item">
-                <div className="cm-stat-num">
-                  <strong>2x</strong>
-                  <span>Less Time</span>
-                </div>
-                <p>Spent on Development-Ready Design</p>
-              </div>
-
-              <div className="cm-stat-item">
-                <div className="cm-stat-num">
-                  <strong>30%</strong>
-                  <span>Cut by</span>
-                </div>
-                <p>Time on new Design Delivery</p>
-              </div>
-            </div>
-
-            <div className="cm-rotary-col" aria-hidden="true">
-              <svg viewBox="0 0 140 140" className="cm-rotary-svg">
-                <defs>
-                  <path
-                    id="cmCirclePath"
-                    d="M 70, 70 m -50, 0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0"
-                  />
-                </defs>
-                <text className="cm-rotary-text">
-                  <textPath href="#cmCirclePath" startOffset="0%">
-                    Web &amp; Graphic work as and when you need it &bull;
-                  </textPath>
-                </text>
-                <path
-                  d="M 38 70 H 98"
-                  stroke="#334155"
-                  strokeWidth="1.2"
-                  strokeDasharray="2.5 3"
-                />
-                <path
-                  d="M 88 61c3.5 4.2 7 7 11 9-4 2-7.5 4.8-11 9"
-                  fill="none"
-                  stroke="#334155"
-                  strokeWidth="1.3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-
-            <div className="cm-cta-col">
-              <div className="cm-art-pill" aria-hidden="true">
-                <svg viewBox="0 0 120 220" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="cmArtBg" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#141418" />
-                      <stop offset="50%" stopColor="#e86a17" />
-                      <stop offset="100%" stopColor="#1a181e" />
-                    </linearGradient>
-                  </defs>
-                  <rect width="120" height="220" fill="url(#cmArtBg)" />
-                  <polygon points="0,0 85,48 25,112 0,88" fill="#fb923c" opacity="0.88" />
-                  <polygon points="120,0 85,48 120,96" fill="#0f172a" opacity="0.92" />
-                  <polygon points="25,112 120,96 76,162" fill="#f97316" opacity="0.9" />
-                  <polygon points="0,88 76,162 18,220 0,220" fill="#1e293b" opacity="0.9" />
-                  <polygon points="76,162 120,140 120,220 38,220" fill="#ea580c" opacity="0.85" />
-                  <path d="M0 40 L120 115 M25 0 L95 220 M120 20 L0 175" stroke="#090d16" strokeWidth="3.5" opacity="0.7" />
-                </svg>
-              </div>
-
-              <div className="cm-cta-copy">
-                <p>
-                  We Help Brands &amp; Businesses Overcome Product Design
-                  Challenges. Every Single Day.
-                </p>
-                <a className="cm-talk-btn" href="mailto:hello@haberrystudio.com">
-                  Let&rsquo;s Talk
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <WhatWeMakeSection />
 
       <OurWorksSection />
       <ServicesSection />
@@ -830,6 +598,7 @@ export default function Home() {
       </section>
 
       <TestimonialsSection />
+      <OurTeamSection />
       <FaqSection />
       <ContactSection />
       <Footer />

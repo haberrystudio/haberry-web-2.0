@@ -1,9 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import { useMemo, useState } from "react";
-
-type WorkCategory = "All" | "Branding" | "Web & App" | "Marketing";
+import { useEffect, useRef, useState } from "react";
 
 interface Deliverable {
   title: string;
@@ -15,99 +12,173 @@ interface WorkItem {
   id: string;
   title: string;
   description: string;
-  category: Exclude<WorkCategory, "All">;
   progress: string;
   metric: string;
-  metricValue: number;
   theme: "yellow" | "blue" | "pink";
-  image: string;
   deliverables: Deliverable[];
 }
 
 const WORKS: WorkItem[] = [
   {
-    id: "kalaa",
-    title: "Kalaa Roasters",
-    description:
-      "Specialty coffee brand identity, tactile packaging system, and custom D2C storefront",
-    category: "Branding",
-    progress: "3 of 3 shipped",
-    metric: "+240%",
-    metricValue: 240,
+    id: "web-design",
+    title: "Web Design",
+    description: "Responsive websites for hospitality, wellness, and healthcare.",
+    progress: "Websites",
+    metric: "UI / UX",
     theme: "yellow",
-    image: "/work-kalaa.webp",
     deliverables: [
-      { title: "Brand Identity", badgeColor: "#111827", badgeText: "B" },
-      { title: "Packaging", badgeColor: "#0284c7", badgeText: "P" },
-      { title: "Shopify Store", badgeColor: "#ea580c", badgeText: "S" },
+      { title: "OHRA", badgeColor: "#111827", badgeText: "O" },
+      { title: "Allen Wellness Care", badgeColor: "#2563eb", badgeText: "A" },
+      { title: "Aarya Eye Care", badgeColor: "#7e22ce", badgeText: "A" },
     ],
   },
   {
-    id: "nila",
-    title: "Nila Health",
-    description:
-      "Patient-first digital care app, Next.js web platform, and acquisition engine",
-    category: "Web & App",
-    progress: "4 of 4 shipped",
-    metric: "120K+",
-    metricValue: 320,
+    id: "branding",
+    title: "Branding",
+    description: "Visual identities and brand systems for digital and print.",
+    progress: "Identity",
+    metric: "Design",
     theme: "blue",
-    image: "/work-nila.webp",
     deliverables: [
-      { title: "UI/UX System", badgeColor: "#111827", badgeText: "U" },
-      { title: "Next.js Web", badgeColor: "#2563eb", badgeText: "N" },
-      { title: "Growth Ads", badgeColor: "#0f172a", badgeText: "G" },
+      { title: "Logo Design", badgeColor: "#111827", badgeText: "L" },
+      { title: "Visual Identity", badgeColor: "#2563eb", badgeText: "V" },
+      { title: "Brand Guidelines", badgeColor: "#7e22ce", badgeText: "B" },
     ],
   },
   {
-    id: "zoya",
-    title: "Zoya Studio",
-    description:
-      "Launch campaign direction, interactive lookbook site, and high-ROAS social reels",
-    category: "Marketing",
-    progress: "3 of 3 shipped",
-    metric: "4.2x",
-    metricValue: 420,
+    id: "creative-posters",
+    title: "Creative Posters",
+    description: "Campaign posters, social graphics, and video thumbnails.",
+    progress: "Campaigns",
+    metric: "Creative",
     theme: "pink",
-    image: "/work-zoya.webp",
     deliverables: [
-      { title: "Visual System", badgeColor: "#111827", badgeText: "V" },
-      { title: "Launch Site", badgeColor: "#7e22ce", badgeText: "L" },
-      { title: "Social Reels", badgeColor: "#db2777", badgeText: "R" },
+      { title: "Haberry Campaigns", badgeColor: "#111827", badgeText: "H" },
+      { title: "Mahabharatam Thumbnails", badgeColor: "#2563eb", badgeText: "M" },
+      { title: "Recruitment Posters", badgeColor: "#7e22ce", badgeText: "R" },
+    ],
+  },
+  {
+    id: "custom-software",
+    title: "Custom Software",
+    description: "Dashboards, operational tools, and business automation.",
+    progress: "Platforms",
+    metric: "Software",
+    theme: "yellow",
+    deliverables: [
+      { title: "Play Ledger", badgeColor: "#111827", badgeText: "P" },
+      { title: "Admin Dashboards", badgeColor: "#2563eb", badgeText: "A" },
+      { title: "Business Automation", badgeColor: "#7e22ce", badgeText: "B" },
+    ],
+  },
+  {
+    id: "production",
+    title: "Production",
+    description: "Story-led video and content for campaigns and social channels.",
+    progress: "Video",
+    metric: "Production",
+    theme: "blue",
+    deliverables: [
+      { title: "Short-form Reels", badgeColor: "#111827", badgeText: "S" },
+      { title: "Campaign Videos", badgeColor: "#2563eb", badgeText: "C" },
+      { title: "Motion Graphics", badgeColor: "#7e22ce", badgeText: "M" },
     ],
   },
 ];
 
-const CATEGORIES: WorkCategory[] = ["All", "Branding", "Web & App", "Marketing"];
-
 export function OurWorksSection() {
+  const railRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<WorkCategory>("All");
-  const [sortByImpact, setSortByImpact] = useState(false);
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const normalizedQuery = query.trim().toLowerCase();
+  const visibleWorks = WORKS.filter((work) =>
+    [work.title, work.description, ...work.deliverables.map(({ title }) => title)]
+      .some((value) => value.toLowerCase().includes(normalizedQuery)),
+  );
 
-  const visibleWorks = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const filtered = WORKS.filter((item) => {
-      const matchesCat = category === "All" || item.category === category;
-      const matchesQuery =
-        !q ||
-        item.title.toLowerCase().includes(q) ||
-        item.description.toLowerCase().includes(q) ||
-        item.deliverables.some((d) => d.title.toLowerCase().includes(q));
-      return matchesCat && matchesQuery;
-    });
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail || normalizedQuery) return;
 
-    if (sortByImpact) {
-      return [...filtered].sort((a, b) => b.metricValue - a.metricValue);
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const track = rail.firstElementChild as HTMLElement;
+    const cards = Array.from(track.children) as HTMLElement[];
+    let frame = 0;
+    const cycle = 4400;
+    let elapsed = 0;
+    let previousTime = 0;
+
+    function animate(time: number) {
+      if (!rail) return;
+      const dt = Math.min(time - previousTime, 50);
+      if (!pausedRef.current) {
+        elapsed = (elapsed + dt) % (cycle * WORKS.length);
+      }
+
+      const index = 1 + Math.floor(elapsed / cycle);
+      const travel = (elapsed % cycle) / cycle;
+      const center = rail.clientWidth / 2;
+      const current = cards[index];
+      const next = cards[index + 1];
+      const spacing = next.offsetLeft - current.offsetLeft;
+      const offset = current.offsetLeft + current.offsetWidth / 2 - center + spacing * travel;
+      track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+
+      const span = Math.max(spacing, 1);
+      const maxDip = Math.min(144, Math.max(88, center * 0.28));
+      cards.forEach((card) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const signed = (cardCenter - offset - center) / span;
+        const absSigned = Math.abs(signed);
+        const clamped = Math.max(-1.6, Math.min(1.6, signed));
+        // Parabolic U-curve: side cards sit high (0px) at |signed|=1, center dips deeply (+144px) at 0
+        const dip = (1 - Math.min(1.35, absSigned) ** 2) * maxDip;
+        const tilt = clamped * 10.5;
+        const focus = Math.max(0, 1 - absSigned);
+        const edgeFade =
+          absSigned <= 1.05
+            ? 1
+            : Math.max(0, 1 - (absSigned - 1.05) / 0.42);
+
+        card.style.translate = `0 ${dip.toFixed(2)}px`;
+        card.style.rotate = `${tilt.toFixed(2)}deg`;
+        card.style.scale = String((0.9 + 0.12 * focus).toFixed(3));
+        card.style.opacity = String((edgeFade * (0.88 + 0.12 * focus)).toFixed(3));
+        card.style.zIndex = String(Math.round(1 + focus * 10));
+      });
+      previousTime = time;
+      frame = requestAnimationFrame(animate);
     }
-    return filtered;
-  }, [query, category, sortByImpact]);
 
-  const cycleCategory = () => {
-    const idx = CATEGORIES.indexOf(category);
-    setCategory(CATEGORIES[(idx + 1) % CATEGORIES.length]);
-  };
+    function resetCards() {
+      track.style.transform = "";
+      cards.forEach((card) => {
+        card.style.translate = "";
+        card.style.rotate = "";
+        card.style.scale = "";
+        card.style.opacity = "";
+        card.style.zIndex = "";
+      });
+    }
+
+    function updateMotion() {
+      cancelAnimationFrame(frame);
+      if (motion.matches) {
+        resetCards();
+      } else {
+        previousTime = performance.now();
+        frame = requestAnimationFrame(animate);
+      }
+    }
+
+    motion.addEventListener("change", updateMotion);
+    updateMotion();
+    return () => {
+      motion.removeEventListener("change", updateMotion);
+      cancelAnimationFrame(frame);
+      resetCards();
+    };
+  }, [normalizedQuery]);
 
   return (
     <section
@@ -118,62 +189,15 @@ export function OurWorksSection() {
       <div className="our-works-shell">
         {/* Top Header */}
         <div className="ow-header">
-          <div className="ow-brand">
-            <span className="ow-brand-orb" aria-hidden="true" />
-            <span>WorkSync</span>
-          </div>
-
           <div className="ow-title-block">
             <h2 id="our-works-title">Our Works</h2>
-            <p>Manage our brand launches and track creative impact</p>
+            <p>Selected work across design, software, and production</p>
           </div>
 
-          <div className="ow-view-toggle" role="group" aria-label="Layout view">
-            <button
-              type="button"
-              className={viewMode === "grid" ? "is-active" : ""}
-              onClick={() => setViewMode("grid")}
-              aria-label="Grid view"
-              aria-pressed={viewMode === "grid"}
-            >
-              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <rect x="2.5" y="2.5" width="5" height="5" rx="1.2" />
-                <rect x="10.5" y="2.5" width="5" height="5" rx="1.2" />
-                <rect x="2.5" y="10.5" width="5" height="5" rx="1.2" />
-                <rect x="10.5" y="10.5" width="5" height="5" rx="1.2" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              className={viewMode === "list" ? "is-active" : ""}
-              onClick={() => setViewMode("list")}
-              aria-label="List view"
-              aria-pressed={viewMode === "list"}
-            >
-              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-                <path d="M6 4.5h9M6 9h9M6 13.5h9" />
-                <circle cx="3" cy="4.5" r="0.8" fill="currentColor" stroke="none" />
-                <circle cx="3" cy="9" r="0.8" fill="currentColor" stroke="none" />
-                <circle cx="3" cy="13.5" r="0.8" fill="currentColor" stroke="none" />
-              </svg>
-            </button>
-          </div>
         </div>
 
-        {/* Filter & Search Toolbar */}
+        {/* Search */}
         <div className="ow-toolbar">
-          <button
-            type="button"
-            className="ow-filter-pill"
-            onClick={cycleCategory}
-            title="Cycle project category"
-          >
-            <span>{category === "All" ? "Active" : category}</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-              <path d="m4.5 6.5 3.5 3.5 3.5-3.5" />
-            </svg>
-          </button>
-
           <label className="ow-search-bar">
             <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
               <circle cx="8" cy="8" r="5.2" />
@@ -186,194 +210,81 @@ export function OurWorksSection() {
               placeholder="Search works"
               aria-label="Search works"
             />
-            <button
-              type="button"
-              className="ow-search-filter-btn"
-              onClick={cycleCategory}
-              aria-label="Filter category"
-            >
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-                <path d="M2.5 4.5h11M4.5 8h7M6.5 11.5h3" />
-              </svg>
-            </button>
           </label>
 
-          <button
-            type="button"
-            className="ow-filter-pill"
-            onClick={() => setSortByImpact((prev) => !prev)}
-          >
-            <span>{sortByImpact ? "Impact" : "Sort By"}</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-              <path d="m4.5 6.5 3.5 3.5 3.5-3.5" />
-            </svg>
-          </button>
         </div>
 
-        {/* Cards Grid / List */}
+        {/* Project grid */}
         {visibleWorks.length === 0 ? (
           <div className="ow-empty">
             <p>No matching projects found.</p>
             <button
               type="button"
-              onClick={() => {
-                setQuery("");
-                setCategory("All");
-              }}
+              onClick={() => setQuery("")}
             >
-              Reset filters
+              Clear search
             </button>
           </div>
         ) : (
-          <div className={`ow-cards ${viewMode === "list" ? "is-list" : ""}`}>
-            {visibleWorks.map((work) => (
-              <article
-                key={work.id}
-                className={`ow-card ow-card-${work.theme}`}
-              >
-                {/* Pop-out studio props */}
-                <div className="ow-props" aria-hidden="true">
-                  <Image
-                    src={work.image}
-                    alt=""
-                    width={420}
-                    height={220}
-                    className="ow-props-img"
-                  />
-                </div>
+          <div
+            ref={railRef}
+            className={normalizedQuery ? "" : "ow-carousel"}
+            onMouseEnter={() => {
+              pausedRef.current = true;
+            }}
+            onMouseLeave={() => {
+              pausedRef.current = false;
+            }}
+          >
+            <div className="ow-cards">
+              {(normalizedQuery ? visibleWorks : [...WORKS, ...WORKS]).map((work, index) => (
+                <article
+                  key={`${work.id}-${index}`}
+                  aria-hidden={!normalizedQuery && index >= WORKS.length ? true : undefined}
+                  className={`ow-card ow-card-${work.theme}`}
+                >
+                  {/* Colored Folder Pocket */}
+                  <div className="ow-pocket">
+                    <div className="ow-pocket-notch" aria-hidden="true" />
 
-                {/* Colored Folder Pocket */}
-                <div className="ow-pocket">
-                  <div className="ow-pocket-notch" aria-hidden="true" />
-
-                  <div className="ow-stack">
-                    {work.deliverables.map((deliv, i) => (
-                      <div
-                        key={deliv.title}
-                        className="ow-subcard"
-                        style={{ zIndex: i + 1 }}
-                      >
-                        <span
-                          className="ow-subcard-icon"
-                          style={{ background: deliv.badgeColor }}
-                          aria-hidden="true"
+                    <div className="ow-stack">
+                      {work.deliverables.map((deliv, i) => (
+                        <div
+                          key={deliv.title}
+                          className="ow-subcard"
+                          style={{ zIndex: i + 1 }}
                         >
-                          {deliv.badgeText}
-                        </span>
-                        <span className="ow-subcard-name">{deliv.title}</span>
-                        <span className="ow-subcard-dots" aria-hidden="true">
-                          &#8942;
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+                          <span
+                            className="ow-subcard-icon"
+                            style={{ background: deliv.badgeColor }}
+                            aria-hidden="true"
+                          >
+                            {deliv.badgeText}
+                          </span>
+                          <span className="ow-subcard-name">{deliv.title}</span>
+                          <span className="ow-subcard-dots" aria-hidden="true">
+                            &#8942;
+                          </span>
+                        </div>
+                      ))}
+                    </div>
 
-                  {/* Front Summary Card */}
-                  <div className="ow-summary-card">
-                    <h3>{work.title}</h3>
-                    <p>{work.description}</p>
-                    <div className="ow-summary-meta">
-                      <span>{work.progress}</span>
-                      <strong>{work.metric}</strong>
+                    {/* Front Summary Card */}
+                    <div className="ow-summary-card">
+                      <h3>{work.title}</h3>
+                      <p>{work.description}</p>
+                      <div className="ow-summary-meta">
+                        <span>{work.progress}</span>
+                        <strong>{work.metric}</strong>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
         )}
 
-        {/* Bottom Dark Notched Dock */}
-        <div className="ow-dock">
-          <svg
-            className="ow-dock-curve"
-            viewBox="0 0 1200 92"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="
-                M 0 18
-                H 516
-                C 548 18 552 0 600 0
-                C 648 0 652 18 684 18
-                H 1200
-                V 92
-                H 0
-                Z
-              "
-              fill="#060709"
-            />
-          </svg>
-
-          <div className="ow-dock-left">
-            <button
-              type="button"
-              className="ow-dock-btn"
-              onClick={() => setCategory("All")}
-              aria-label="Show all works"
-            >
-              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M9 2.5a4.5 4.5 0 0 0-4.5 4.5v2.8L3.2 12v1h11.6v-1l-1.3-2.2V7A4.5 4.5 0 0 0 9 2.5Z" />
-                <path d="M7.5 14.5a1.5 1.5 0 0 0 3 0" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              className="ow-dock-btn"
-              onClick={() => setSortByImpact((p) => !p)}
-              aria-label="Toggle sort by impact"
-            >
-              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <circle cx="9" cy="9" r="2.4" />
-                <path d="M9 2.4v1.5M9 14.1v1.5M2.4 9h1.5M14.1 9h1.5M4.3 4.3l1.1 1.1M12.6 12.6l1.1 1.1M13.7 4.3l-1.1 1.1M5.4 12.6l-1.1 1.1" strokeLinecap="round" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              className="ow-dock-btn"
-              onClick={cycleCategory}
-              aria-label="Switch category"
-            >
-              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
-                <path d="M2.5 5.2A1.7 1.7 0 0 1 4.2 3.5h3l1.4 1.7h5.2a1.7 1.7 0 0 1 1.7 1.7v6.4a1.7 1.7 0 0 1-1.7 1.7H4.2a1.7 1.7 0 0 1-1.7-1.7V5.2Z" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              className="ow-dock-btn"
-              onClick={() => setViewMode((m) => (m === "grid" ? "list" : "grid"))}
-              aria-label="Toggle grid or list"
-            >
-              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-                <rect x="2.8" y="3.8" width="12.4" height="11" rx="2" />
-                <path d="M6 2.3v2.4M12 2.3v2.4M2.8 7.5h12.4" />
-              </svg>
-            </button>
-          </div>
-
-          <a
-            href="mailto:hello@haberrystudio.com"
-            className="ow-dock-plus"
-            aria-label="Start a project with Haberry"
-            title="Start a project"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </a>
-
-          <a
-            href="mailto:hello@haberrystudio.com"
-            className="ow-dock-right-pill"
-            aria-label="Discuss a project"
-          >
-            <span className="ow-dock-badge">H</span>
-            <span className="ow-dock-exit" aria-hidden="true">
-              &rarr;
-            </span>
-          </a>
-        </div>
       </div>
     </section>
   );

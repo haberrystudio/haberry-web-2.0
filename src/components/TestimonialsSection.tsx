@@ -9,6 +9,7 @@ interface TestimonialPerson {
   role: string;
   quote: string;
   image: string;
+  offsetY: number;
 }
 
 const PEOPLE: TestimonialPerson[] = [
@@ -18,6 +19,7 @@ const PEOPLE: TestimonialPerson[] = [
     role: "Founder, Kalaa Roasters",
     quote: "Haberry gave our coffee brand an identity and store that doubled conversions in six weeks.",
     image: "/avatar-3.webp",
+    offsetY: 0,
   },
   {
     id: "p2",
@@ -25,6 +27,7 @@ const PEOPLE: TestimonialPerson[] = [
     role: "Creative Director, Studio K",
     quote: "Rare mix of sharp visual taste and rock-solid engineering speed.",
     image: "/leader-1.webp",
+    offsetY: 56,
   },
   {
     id: "p3",
@@ -32,6 +35,7 @@ const PEOPLE: TestimonialPerson[] = [
     role: "CEO, LoftTech",
     quote: "Every sprint shipped on time with design polish our customers immediately noticed.",
     image: "/leader-2.webp",
+    offsetY: 0,
   },
   {
     id: "p4",
@@ -39,6 +43,7 @@ const PEOPLE: TestimonialPerson[] = [
     role: "Co-founder, FlowDesk",
     quote: "They rebuilt our web experience from the ground up and cut bounce rates in half.",
     image: "/avatar-1.webp",
+    offsetY: 56,
   },
   {
     id: "p5",
@@ -46,6 +51,7 @@ const PEOPLE: TestimonialPerson[] = [
     role: "Head of Growth, Coastline",
     quote: "Our paid campaigns and landing pages finally speak the same visual language.",
     image: "/leader-4.webp",
+    offsetY: 0,
   },
   {
     id: "p6",
@@ -53,6 +59,7 @@ const PEOPLE: TestimonialPerson[] = [
     role: "Product Lead, Nila Health",
     quote: "From brand strategy to Next.js execution, Haberry felt like an in-house team.",
     image: "/leader-3.webp",
+    offsetY: 56,
   },
   {
     id: "p7",
@@ -60,6 +67,7 @@ const PEOPLE: TestimonialPerson[] = [
     role: "Managing Partner, Nordik",
     quote: "Thoughtful architecture, zero fluff, and measurable pipeline growth from month one.",
     image: "/leader-4.webp",
+    offsetY: 0,
   },
   {
     id: "p8",
@@ -67,6 +75,7 @@ const PEOPLE: TestimonialPerson[] = [
     role: "Founder, Zoya Studio",
     quote: "Our product launch visuals stood out across every channel on day one.",
     image: "/avatar-2.webp",
+    offsetY: 56,
   },
   {
     id: "p9",
@@ -74,6 +83,7 @@ const PEOPLE: TestimonialPerson[] = [
     role: "VP Brand, Bloom Co",
     quote: "Clean systems, fast iterations, and an eye for detail that elevates everything.",
     image: "/leader-1.webp",
+    offsetY: 0,
   },
   {
     id: "p10",
@@ -81,6 +91,7 @@ const PEOPLE: TestimonialPerson[] = [
     role: "Director, Veli Labs",
     quote: "Working with a Kasargode studio with global craft was the best decision we made.",
     image: "/leader-2.webp",
+    offsetY: 56,
   },
   {
     id: "p11",
@@ -88,6 +99,7 @@ const PEOPLE: TestimonialPerson[] = [
     role: "VP Product, Nexa",
     quote: "Haberry transformed complex workflows into an effortless digital journey.",
     image: "/leader-6.webp",
+    offsetY: 0,
   },
   {
     id: "p12",
@@ -95,6 +107,7 @@ const PEOPLE: TestimonialPerson[] = [
     role: "Founder, Solis",
     quote: "Bold creative direction backed by performance metrics that actually matter.",
     image: "/leader-5.webp",
+    offsetY: 56,
   },
   {
     id: "p13",
@@ -102,26 +115,16 @@ const PEOPLE: TestimonialPerson[] = [
     role: "CEO, Malabar Craft",
     quote: "They built our digital presence into our strongest sales channel.",
     image: "/leader-3.webp",
+    offsetY: 0,
   },
-];
-
-interface MosaicCol {
-  ghostTop?: boolean;
-  offsetClass: string;
-  hideOnTablet?: boolean;
-  items: number[];
-}
-
-const COLUMNS: MosaicCol[] = [
-  { ghostTop: true, offsetClass: "tm-col-1", hideOnTablet: true, items: [0, 1] },
-  { offsetClass: "tm-col-2", items: [2, 3] },
-  { ghostTop: true, offsetClass: "tm-col-3", items: [4] },
-  { offsetClass: "tm-col-4", items: [5] },
-  { ghostTop: true, offsetClass: "tm-col-5", items: [6] },
-  { offsetClass: "tm-col-6", items: [7] },
-  { ghostTop: true, offsetClass: "tm-col-7", items: [8] },
-  { offsetClass: "tm-col-8", items: [9, 10] },
-  { ghostTop: true, offsetClass: "tm-col-9", hideOnTablet: true, items: [11, 12] },
+  {
+    id: "p14",
+    name: "Nadia Kapoor",
+    role: "Head of Design, Aura",
+    quote: "Consistent craft across every touchpoint from brand book to launch.",
+    image: "/avatar-2.webp",
+    offsetY: 56,
+  },
 ];
 
 export function TestimonialsSection() {
@@ -137,83 +140,92 @@ export function TestimonialsSection() {
       id="testimonials"
       aria-labelledby="testimonials-title"
     >
-      <div className="testimonials-card">
-        {/* Subtle vertical dotted guide lines */}
-        <div className="tm-guides" aria-hidden="true">
-          {COLUMNS.map((_, idx) => (
-            <span key={idx} className="tm-guide-line" />
-          ))}
-        </div>
+      {/* Subtle full-width vertical guide tracks */}
+      <div className="tm-guides" aria-hidden="true">
+        {Array.from({ length: 11 }).map((_, idx) => (
+          <span key={idx} className="tm-guide-line" />
+        ))}
+      </div>
 
-        {/* 9-column arched portrait mosaic */}
-        <div className="tm-mosaic">
-          {COLUMNS.map((col, colIdx) => (
+      {/* Centered Editorial Copy Above Images */}
+      <div className="tm-center-copy">
+        <span className="tm-pill">Testimonials</span>
+
+        <h2 id="testimonials-title">
+          Trusted by leaders
+          <span>from various industries</span>
+        </h2>
+
+        <p className="tm-desc">
+          Learn why professionals trust Haberry Studio to craft memorable
+          brands and complete customer journeys.
+        </p>
+
+        <button
+          type="button"
+          className="tm-cta"
+          onClick={() => setShowQuote((prev) => !prev)}
+        >
+          Read Success Stories <span aria-hidden="true">&rarr;</span>
+        </button>
+
+        {showQuote && (
+          <blockquote className="tm-quote-box">
+            <p>&ldquo;{selectedPerson.quote}&rdquo;</p>
+            <footer>
+              <strong>{selectedPerson.name}</strong> &mdash;{" "}
+              <span>{selectedPerson.role}</span>
+            </footer>
+          </blockquote>
+        )}
+      </div>
+
+      {/* Edge-to-edge flowing zig-zag portrait ribbon */}
+      <div className="tm-marquee-wrap" aria-label="Client leader portraits">
+        <div className="tm-marquee-track">
+          {[0, 1].map((dup) => (
             <div
-              key={colIdx}
-              className={`tm-col ${col.offsetClass} ${
-                col.hideOnTablet ? "tm-hide-tablet" : ""
-              }`}
+              key={dup}
+              className="tm-zigzag-strip"
+              aria-hidden={dup === 1}
             >
-              {col.ghostTop && <div className="tm-ghost-tile" aria-hidden="true" />}
-              {col.items.map((personIdx) => {
-                const person = PEOPLE[personIdx];
+              {PEOPLE.map((person, idx) => {
                 const isTilted = selectedId === person.id;
 
                 return (
-                  <button
-                    key={person.id}
-                    type="button"
-                    className={`tm-portrait-btn ${isTilted ? "is-tilted" : ""}`}
-                    onClick={() => {
-                      setSelectedId(person.id);
-                      setShowQuote(true);
+                  <div
+                    key={`${dup}-${person.id}`}
+                    className="tm-wave-slot"
+                    style={{
+                      animationDelay: `${(idx * -1.45).toFixed(2)}s`,
                     }}
-                    aria-label={`Read testimonial from ${person.name}, ${person.role}`}
                   >
-                    <Image
-                      src={person.image}
-                      alt={person.name}
-                      fill
-                      sizes="(max-width: 768px) 22vw, 11vw"
-                    />
-                  </button>
+                    <button
+                      type="button"
+                      tabIndex={dup === 1 ? -1 : undefined}
+                      className={`tm-portrait-btn ${isTilted ? "is-tilted" : ""}`}
+                      onClick={() => {
+                        setSelectedId(person.id);
+                        setShowQuote(true);
+                      }}
+                      aria-label={
+                        dup === 0
+                          ? `Read testimonial from ${person.name}, ${person.role}`
+                          : undefined
+                      }
+                    >
+                      <Image
+                        src={person.image}
+                        alt={dup === 0 ? person.name : ""}
+                        fill
+                        sizes="(max-width: 768px) 22vw, 11vw"
+                      />
+                    </button>
+                  </div>
                 );
               })}
             </div>
           ))}
-        </div>
-
-        {/* Centered Editorial Copy under the arch */}
-        <div className="tm-center-copy">
-          <span className="tm-pill">Testimonials</span>
-
-          <h2 id="testimonials-title">
-            Trusted by leaders
-            <span>from various industries</span>
-          </h2>
-
-          <p className="tm-desc">
-            Learn why professionals trust Haberry Studio to craft memorable
-            brands and complete customer journeys.
-          </p>
-
-          <button
-            type="button"
-            className="tm-cta"
-            onClick={() => setShowQuote((prev) => !prev)}
-          >
-            Read Success Stories <span aria-hidden="true">&rarr;</span>
-          </button>
-
-          {showQuote && (
-            <blockquote className="tm-quote-box">
-              <p>&ldquo;{selectedPerson.quote}&rdquo;</p>
-              <footer>
-                <strong>{selectedPerson.name}</strong> &mdash;{" "}
-                <span>{selectedPerson.role}</span>
-              </footer>
-            </blockquote>
-          )}
         </div>
       </div>
     </section>

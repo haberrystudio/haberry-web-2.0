@@ -2,19 +2,56 @@
 
 import { useEffect, useRef } from "react";
 
+const radians = Math.PI / 180;
+// Kasaragod's position on the illustrated texture used to render the video.
+const studioLatitude = 11 * radians;
+const studioLongitude = 60 * radians;
+const cameraPitch = 12 * radians;
+const cameraLongitude = 48 * radians;
+
 export function InteractiveGlobe() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const locationRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    const location = locationRef.current;
+    if (!video || !location) return;
     const player = video;
+    const marker = location;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
     let pointer: number | null = null;
     let lastX = 0;
     let resumeTimer = 0;
     let targetAngle: number | null = null;
+    let markerFrame = 0;
+
+    function positionMarker(time: number) {
+      const duration = Number.isFinite(player.duration) ? player.duration : 24;
+      const longitude = studioLongitude - cameraLongitude - time / duration * 2 * Math.PI;
+      const x = Math.cos(studioLatitude) * Math.sin(longitude);
+      const latitude = Math.sin(studioLatitude);
+      const forward = Math.cos(studioLatitude) * Math.cos(longitude);
+      const y = latitude * Math.cos(cameraPitch) + forward * Math.sin(cameraPitch);
+      const depth = forward * Math.cos(cameraPitch) - latitude * Math.sin(cameraPitch);
+      marker.style.left = `${50 + x * 50}%`;
+      marker.style.top = `${50 - y * 50}%`;
+      marker.style.opacity = String(Math.min(1, Math.max(0, (depth - 0.12) / 0.24)));
+    }
+
+    function trackMarker() {
+      if (typeof player.requestVideoFrameCallback === "function") {
+        markerFrame = player.requestVideoFrameCallback((_, frame) => {
+          positionMarker(frame.mediaTime);
+          trackMarker();
+        });
+      }
+    }
+
+    function syncMarker() {
+      positionMarker(player.currentTime);
+    }
 
     function playback() {
       if (visible && !motion.matches && pointer === null && !resumeTimer) {
@@ -99,10 +136,17 @@ export function InteractiveGlobe() {
     player.addEventListener("keydown", key, options);
     player.addEventListener("loadedmetadata", seek, options);
     player.addEventListener("seeked", seek, options);
+    player.addEventListener("seeked", syncMarker, options);
+    if (typeof player.requestVideoFrameCallback !== "function") {
+      player.addEventListener("timeupdate", syncMarker, options);
+    }
     motion.addEventListener("change", playback, options);
+    syncMarker();
+    trackMarker();
     return () => {
       events.abort();
       observer.disconnect();
+      if (markerFrame) player.cancelVideoFrameCallback(markerFrame);
       window.clearTimeout(resumeTimer);
       player.pause();
     };
@@ -111,8 +155,11 @@ export function InteractiveGlobe() {
   return (
     <div className="global-reach-globe">
       <video ref={videoRef} muted playsInline loop preload="metadata" tabIndex={0}
-        aria-label="Rotate the globe by dragging, scrolling, or using the left and right arrow keys"
+        aria-label="Globe marking Haberry Studio in Kasaragod, Kerala, India. Rotate by dragging, scrolling, or using the left and right arrow keys."
         src="/global-earth.mp4" poster="/global-earth.webp" width={768} height={768} />
+      <span ref={locationRef} className="global-reach-location" aria-hidden="true">
+        <span>Haberry Studio</span>
+      </span>
     </div>
   );
 }

@@ -90,7 +90,7 @@ export function FaqSection() {
             </p>
 
             <a
-              href="mailto:hello@haberrystudio.com"
+              href="mailto:haberrydigital@gmail.com"
               className="faq-chat-btn"
             >
               Start a chat <span aria-hidden="true">&rsaquo;</span>

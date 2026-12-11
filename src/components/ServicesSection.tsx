@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 interface ServiceDeckItem {
   id: string;
@@ -11,7 +11,7 @@ interface ServiceDeckItem {
   image: string;
 }
 
-const SERVICES: ServiceDeckItem[] = [
+export const SERVICES: ServiceDeckItem[] = [
   {
     id: "ecommerce",
     title: "E-Commerce",
@@ -51,15 +51,6 @@ const SERVICES: ServiceDeckItem[] = [
 
 export function ServicesSection() {
   const [activeIndex, setActiveIndex] = useState(2);
-  const viewportRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport || viewport.scrollWidth <= viewport.clientWidth) return;
-    const card = viewport.querySelector<HTMLElement>(".srv-card.is-active");
-    if (!card) return;
-    viewport.scrollLeft = card.offsetLeft + (card.offsetWidth - viewport.clientWidth) / 2;
-  }, [activeIndex]);
 
   return (
     <div className="services-band">
@@ -91,7 +82,7 @@ export function ServicesSection() {
         </p>
 
         {/* Original 5-card Fanned Horizontal Arc */}
-        <div className="srv-deck-viewport" ref={viewportRef}>
+        <div className="srv-deck-viewport">
           <div className="srv-deck" role="list">
             {SERVICES.map((service, index) => {
               const isActive = activeIndex === index;
@@ -99,6 +90,8 @@ export function ServicesSection() {
               return (
                 <div
                   key={service.id}
+                  id={`service-${service.id}`}
+                  tabIndex={-1}
                   role="listitem"
                   onClick={() => setActiveIndex(index)}
                   className={`srv-card srv-card-${index} ${
@@ -116,7 +109,7 @@ export function ServicesSection() {
                       </div>
 
                       <a
-                        href="mailto:hello@haberrystudio.com"
+                        href="mailto:haberrydigital@gmail.com"
                         className="srv-get-started"
                         onClick={(e) => e.stopPropagation()}
                       >
@@ -132,7 +125,7 @@ export function ServicesSection() {
                         src={service.image}
                         alt=""
                         fill
-                        sizes="(max-width: 960px) 228px, 275px"
+                        sizes="(max-width: 960px) 22vw, 275px"
                       />
                     </div>
                   </div>

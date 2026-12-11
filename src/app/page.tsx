@@ -34,6 +34,7 @@ const CLIENT_ROW_TWO = [
 export default function Home() {
   return (
     <main>
+      <Navbar />
       <HeroCurtainReveal
         hero={
           <div className="studio-hero" id="home">
@@ -47,7 +48,6 @@ export default function Home() {
             <div className="hero-bezel-shadow-wrap" aria-hidden="true">
               <div className="hero-bezel-bg" />
             </div>
-      <Navbar />
 
       <section className="hero-stage" aria-labelledby="hero-title">
         <div className="hero-atmosphere" aria-hidden="true" />
@@ -213,11 +213,7 @@ export default function Home() {
           <a className="hero-cta-pill" href="#services">
             Explore services <span aria-hidden="true">&rarr;</span>
           </a>
-          <h1 id="hero-title">
-            Built to
-            <br />
-            stand out.
-          </h1>
+          <h1 id="hero-title">Grow beyond ordinary</h1>
         </div>
 
         {/* Bottom angled white cutout wings */}
@@ -270,7 +266,7 @@ export default function Home() {
                 With Haberry
               </span>
             </div>
-            <a href="mailto:hello@haberrystudio.com">
+            <a href="mailto:haberrydigital@gmail.com">
               START A PROJECT <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
@@ -407,7 +403,7 @@ export default function Home() {
           <InteractiveGlobe />
           <h2 id="global-reach-title">Grow beyond<br />borders with Haberry</h2>
           <p>Reach new customers with a distinctive brand, an online store, and campaigns built for your next market.</p>
-          <a href="mailto:hello@haberrystudio.com">Start a project <span aria-hidden="true">&rarr;</span></a>
+          <a href="mailto:haberrydigital@gmail.com">Start a project <span aria-hidden="true">&rarr;</span></a>
         </div>
       </section>
           </>
@@ -434,7 +430,7 @@ export default function Home() {
             and global brands alike, building strategies around your goals and
             reporting on what actually moves the needle.
           </p>
-          <a className="agency-cta" href="mailto:hello@haberrystudio.com">
+          <a className="agency-cta" href="mailto:haberrydigital@gmail.com">
             <span className="agency-cta-pill">Get a Free Strategy Call</span>
             <span className="agency-cta-arrow" aria-hidden="true">
               &#8599;

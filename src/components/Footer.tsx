@@ -20,6 +20,7 @@ export function Footer() {
         sizes="100vw"
         className="footer-foreground"
       />
+      <div className="footer-dark-layer" aria-hidden="true" />
     </footer>
   );
 }

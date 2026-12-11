@@ -47,22 +47,55 @@ body {
   font-family: "Segoe UI Variable Display", "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
 }
 
+/* Hero Curtain Reveal Stage */
+.hero-curtain-stage {
+  position: relative;
+}
+
+.hero-curtain-hero {
+  position: relative;
+  z-index: 20;
+}
+
 .studio-hero {
   --ink: #0f2847;
   --muted: #4b6584;
   --blue: #0c68df;
   --blue-dark: #074eb0;
   position: relative;
+  z-index: 20;
   isolation: isolate;
   display: flex;
   flex-direction: column;
   min-height: 100svh;
   color: var(--ink);
+  background: transparent;
+  overflow-x: clip;
+}
+
+.hero-clip-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.hero-bezel-shadow-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 34px rgba(10, 26, 52, calc(0.24 * var(--hero-scroll-shadow, 0))));
+}
+
+.hero-bezel-bg {
+  width: 100%;
+  height: 100%;
   background:
     radial-gradient(ellipse 64% 58% at 50% 42%, rgba(255, 255, 255, 0.72) 0%, rgba(235, 246, 255, 0.35) 52%, transparent 80%),
     radial-gradient(ellipse 46% 34% at 50% 94%, #82a7d8 0%, rgba(145, 180, 224, 0.55) 55%, transparent 85%),
     linear-gradient(125deg, #dce8f5 0%, #c6daee 48%, #b3cce7 100%);
-  overflow-x: clip;
+  clip-path: url(#heroBezelClip);
 }
 
 .studio-hero a:focus-visible {
@@ -555,11 +588,14 @@ body {
   position: absolute;
   inset: auto 0 0;
   z-index: 6;
-  height: clamp(144px, 19vh, 174px);
+  height: 19svh;
   display: flex;
   justify-content: space-between;
   align-items: stretch;
   pointer-events: none;
+  opacity: var(--hero-footer-opacity, 1);
+  transform: translateY(calc((1 - var(--hero-footer-opacity, 1)) * 14px));
+  will-change: opacity, transform;
 }
 
 .hero-footer-cutout {
@@ -567,18 +603,17 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 -8px 24px rgba(34, 72, 122, 0.06));
 }
 
 .hero-footer-panel {
   position: relative;
   z-index: 1;
-  width: 24.5%;
-  padding: 20px clamp(18px, 3.4vw, 48px) 22px;
+  width: 26%;
+  padding: 20px clamp(18px, 4vw, 56px) 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  pointer-events: auto;
+  pointer-events: var(--hero-footer-pointer, auto);
 }
 
 .hero-footer-left {
@@ -702,6 +737,14 @@ body {
 
 /* Mobile Layout */
 @media (max-width: 768px) {
+  .hero-bezel-shadow-wrap {
+    filter: none;
+  }
+
+  .hero-bezel-bg {
+    clip-path: none;
+  }
+
   .studio-header {
     padding: 16px 18px 8px;
     gap: 12px;
@@ -816,9 +859,30 @@ body {
 }
 
 /* Supported By & Metrics Section */
+.supported-reveal-slot {
+  position: relative;
+  z-index: 5;
+  background: #ffffff;
+}
+
+.below-hero-sticky {
+  position: relative;
+  background: #ffffff;
+}
+
 .supported-section {
   background: #ffffff;
-  padding: clamp(48px, 6vw, 88px) clamp(24px, 6vw, 96px);
+  padding: clamp(48px, 6vw, 84px) clamp(24px, 6vw, 96px);
+}
+
+@media (min-width: 769px) {
+  .below-hero-sticky.is-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+  }
 }
 
 .supported-inner {

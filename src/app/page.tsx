@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ContactSection } from "@/components/ContactSection";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
+import { HeroCurtainReveal } from "@/components/HeroCurtainReveal";
 import { InteractiveGlobe } from "@/components/InteractiveGlobe";
 import { Navbar } from "@/components/Navbar";
 import { OurWorksSection } from "@/components/OurWorksSection";
@@ -31,7 +32,19 @@ const CLIENT_ROW_TWO = [
 export default function Home() {
   return (
     <main>
-      <div className="studio-hero" id="home">
+      <HeroCurtainReveal
+        hero={
+          <div className="studio-hero" id="home">
+            <svg width="0" height="0" className="hero-clip-defs" aria-hidden="true">
+              <defs>
+                <clipPath id="heroBezelClip" clipPathUnits="objectBoundingBox">
+                  <path d="M 0 0 H 1 V 0.814 H 0.755 Q 0.730 0.814 0.716 0.848 L 0.664 0.975 Q 0.654 1 0.638 1 H 0.362 Q 0.346 1 0.336 0.975 L 0.284 0.848 Q 0.270 0.814 0.245 0.814 H 0 Z" />
+                </clipPath>
+              </defs>
+            </svg>
+            <div className="hero-bezel-shadow-wrap" aria-hidden="true">
+              <div className="hero-bezel-bg" />
+            </div>
       <Navbar />
 
       <section className="hero-stage" aria-labelledby="hero-title">
@@ -262,7 +275,9 @@ export default function Home() {
         </div>
       </section>
       </div>
-
+        }
+        below={
+          <>
       <section className="supported-section" aria-labelledby="supported-by-title">
         <div className="supported-inner">
           <div className="supported-top-row">
@@ -373,6 +388,9 @@ export default function Home() {
           <a href="mailto:hello@haberrystudio.com">Start a project <span aria-hidden="true">&rarr;</span></a>
         </div>
       </section>
+          </>
+        }
+      />
 
       <section className="kasargode-agency" aria-labelledby="kasargode-agency-title">
         <div className="kasargode-agency-inner">

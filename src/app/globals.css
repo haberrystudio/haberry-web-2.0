@@ -785,31 +785,14 @@ body {
 
 .hero-footer-left {
   align-items: flex-start;
+  justify-content: space-between;
 }
 
-.footer-badges {
+.footer-left-copy {
   display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.footer-badge {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 11px;
-  font-weight: 800;
-  color: #ffffff;
-}
-
-.badge-dark {
-  background: #0d223c;
-}
-
-.badge-blue {
-  background: #1a73e8;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 .hero-footer-left p {
@@ -1173,14 +1156,8 @@ body {
     padding-bottom: 8px;
   }
 
-  .footer-badge {
-    width: 14px;
-    height: 14px;
-    font-size: 7.5px;
-  }
-
   .hero-footer-left p,
-  .hero-footer-right .footer-tag,
+  .hero-footer-panel .footer-tag,
   .footer-stat-copy {
     display: none;
   }

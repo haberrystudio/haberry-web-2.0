@@ -316,21 +316,22 @@ export default function Home() {
           </svg>
 
           <div className="hero-footer-panel hero-footer-left">
-            <div className="footer-badges" aria-hidden="true">
-              <span className="footer-badge badge-dark">H</span>
-              <span className="footer-badge badge-blue">&#10022;</span>
+            <span className="footer-tag">OUR SERVICES</span>
+            <div className="footer-left-copy">
+              <p>
+                Haberry empowers brands with design, software, and growth under one
+                roof.
+              </p>
+              <a href="#services">
+                OUR SERVICES <span aria-hidden="true">&#8599;</span>
+              </a>
             </div>
-            <p>
-              Haberry empowers brands with design, software, and growth under one
-              roof.
-            </p>
-            <a href="#services">OUR SERVICES</a>
           </div>
 
           <div className="hero-footer-panel hero-footer-right">
             <span className="footer-tag">CLIENT IMPACT</span>
             <div className="footer-stat-row">
-              <strong className="footer-stat">50+</strong>
+              <strong className="footer-stat">100+</strong>
               <span className="footer-stat-copy">
                 Products Shipped
                 <br />
@@ -338,7 +339,7 @@ export default function Home() {
               </span>
             </div>
             <a href="mailto:haberrydigital@gmail.com">
-              START A PROJECT <span aria-hidden="true">&rarr;</span>
+              START A PROJECT <span aria-hidden="true">&#8599;</span>
             </a>
           </div>
         </div>

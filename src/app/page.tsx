@@ -31,6 +31,49 @@ const CLIENT_ROW_TWO = [
   { id: "coastal", name: "CoastalMedia", style: "mint-mark" },
 ] as const;
 
+const POPULAR_TOOLS = [
+  { name: "Meta Ads", logo: "logos/meta-icon" },
+  { name: "Google Ads", logo: "logos/google-ads" },
+  { name: "Gmail", logo: "logos/google-gmail" },
+  { name: "Instagram", logo: "logos/instagram-icon" },
+  { name: "ChatGPT", logo: "simple-icons/openai" },
+  { name: "Claude", logo: "simple-icons/claude", color: "D97757" },
+  { name: "Figma", logo: "logos/figma" },
+  { name: "Antigravity", logo: "https://svgl.app/library/antigravity.svg" },
+  { name: "SEO Tools", logo: "lucide/search-check", color: "123A61" },
+  { name: "Google Search Console", logo: "logos/google-search-console" },
+  { name: "Google Analytics", logo: "logos/google-analytics" },
+  { name: "CapCut", logo: "arcticons/capcut" },
+  { name: "Adobe Premiere Pro", logo: "logos/adobe-premiere" },
+  { name: "After Effects", logo: "logos/adobe-after-effects" },
+  { name: "Photoshop", logo: "logos/adobe-photoshop" },
+];
+
+const MORE_TOOLS = [
+  { name: "Canva", logo: "https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/canva.svg" },
+  { name: "Google Drive", logo: "logos/google-drive" },
+  { name: "Google Sheets", logo: "https://svgl.app/library/google-sheets.svg" },
+  { name: "ElevenLabs", logo: "simple-icons/elevenlabs" },
+  { name: "Shopify", logo: "logos/shopify" },
+  { name: "Next.js", logo: "logos/nextjs-icon" },
+  { name: "React", logo: "logos/react" },
+  { name: "GitHub", logo: "logos/github-icon" },
+  { name: "Vercel", logo: "logos/vercel-icon" },
+  { name: "Cloudflare", logo: "logos/cloudflare-icon" },
+];
+
+function ToolLogo({ name, logo, color }: { name: string; logo: string; color?: string }) {
+  const source = logo.startsWith("https://")
+    ? logo
+    : `https://api.iconify.design/${logo}.svg?color=%23${color ?? "111827"}`;
+
+  return (
+    <li title={name}>
+      <Image src={source} alt={name} width={28} height={28} unoptimized />
+    </li>
+  );
+}
+
 export default function Home() {
   return (
     <main>
@@ -42,6 +85,9 @@ export default function Home() {
               <defs>
                 <clipPath id="heroBezelClip" clipPathUnits="objectBoundingBox">
                   <path d="M 0 0 H 1 V 0.814 H 0.755 Q 0.730 0.814 0.716 0.848 L 0.664 0.975 Q 0.654 1 0.638 1 H 0.362 Q 0.346 1 0.336 0.975 L 0.284 0.848 Q 0.270 0.814 0.245 0.814 H 0 Z" />
+                </clipPath>
+                <clipPath id="heroBezelClipMobile" clipPathUnits="objectBoundingBox">
+                  <path d="M 0 0 H 1 V 0.915 H 0.855 Q 0.830 0.915 0.816 0.934 L 0.774 0.986 Q 0.764 1 0.748 1 H 0.252 Q 0.236 1 0.226 0.986 L 0.184 0.934 Q 0.170 0.915 0.145 0.915 H 0 Z" />
                 </clipPath>
               </defs>
             </svg>
@@ -243,6 +289,31 @@ export default function Home() {
               fill="#ffffff"
             />
           </svg>
+          <svg
+            className="hero-footer-cutout-mobile"
+            viewBox="0 0 1000 85"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="
+                M 0 0
+                H 145
+                Q 170 0 184 19
+                L 226 71
+                Q 236 85 252 85
+                H 748
+                Q 764 85 774 71
+                L 816 19
+                Q 830 0 855 0
+                H 1000
+                V 85
+                H 0
+                Z
+              "
+              fill="#ffffff"
+            />
+          </svg>
 
           <div className="hero-footer-panel hero-footer-left">
             <div className="footer-badges" aria-hidden="true">
@@ -276,13 +347,25 @@ export default function Home() {
         }
         below={
           <>
-      <section className="supported-section" aria-labelledby="supported-by-title">
+      <section className="supported-section" aria-labelledby="popular-tools-title">
         <div className="supported-inner">
-          <div className="supported-top-row">
-            <h2 id="supported-by-title" className="supported-heading">
-              Supported By :
-            </h2>
+          <div className="supported-toolkit">
+            <h2 id="popular-tools-title" className="supported-heading">Popular Tools We Use</h2>
+            <ul className="supported-tools">
+              {POPULAR_TOOLS.map((tool) => <ToolLogo key={tool.name} {...tool} />)}
+            </ul>
+            <details className="supported-more">
+              <summary className="supported-view-more">
+                <span className="supported-more-closed">View more</span>
+                <span className="supported-more-open">View less</span>
+              </summary>
+              <ul className="supported-tools" aria-label="More tools">
+                {MORE_TOOLS.map((tool) => <ToolLogo key={tool.name} {...tool} />)}
+              </ul>
+            </details>
+          </div>
 
+          <div className="supported-results">
             <dl className="supported-metrics">
               <div className="supported-metric">
                 <dt>Clients</dt>
@@ -297,55 +380,6 @@ export default function Home() {
                 <dd>250+</dd>
               </div>
             </dl>
-          </div>
-
-          <div className="supported-bottom-row">
-            <ul className="supported-tools" aria-label="Supported creative and AI tools">
-              <li>
-                <span className="tool-tile tool-openai" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 3a4.5 4.5 0 0 1 3.9 2.25l3.1 5.37a4.5 4.5 0 0 1-1.65 6.15l-3.1 1.79a4.5 4.5 0 0 1-4.5 0l-3.1-1.79a4.5 4.5 0 0 1-1.65-6.15L8.1 5.25A4.5 4.5 0 0 1 12 3Z" />
-                    <circle cx="12" cy="12" r="2.75" />
-                    <path d="M12 3v6.25M19.8 7.5l-5.4 3.12M19.8 16.5l-5.4-3.12M12 21v-6.25M4.2 16.5l5.4-3.12M4.2 7.5l5.4 3.12" />
-                  </svg>
-                </span>
-                <span>OpenAI</span>
-              </li>
-
-              <li>
-                <span className="tool-tile tool-figma" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M8.5 3.5H12v4.75H8.5a2.375 2.375 0 1 1 0-4.75Z" fill="#f24e1e" />
-                    <path d="M12 3.5h3.5a2.375 2.375 0 1 1 0 4.75H12V3.5Z" fill="#ff7262" />
-                    <path d="M8.5 8.25H12V13H8.5a2.375 2.375 0 1 1 0-4.75Z" fill="#a259ff" />
-                    <circle cx="14.375" cy="10.625" r="2.375" fill="#1abcfe" />
-                    <path d="M8.5 13H12v2.375a2.375 2.375 0 1 1-4.75 0A2.375 2.375 0 0 1 8.5 13Z" fill="#0acf83" />
-                  </svg>
-                </span>
-                <span>Figma</span>
-              </li>
-
-              <li>
-                <span className="tool-tile tool-ai" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="4.5" y="4.5" width="15" height="15" rx="3.2" />
-                    <path d="m12 7.8.95 2.25L15.2 11l-2.25.95L12 14.2l-.95-2.25L8.8 11l2.25-.95L12 7.8Z" fill="currentColor" stroke="none" />
-                    <circle cx="16.2" cy="16.2" r="0.9" fill="currentColor" stroke="none" />
-                  </svg>
-                </span>
-                <span>Studio AI</span>
-              </li>
-
-              <li>
-                <span className="tool-tile tool-adobe" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M14.1 4H20v16L14.1 4ZM9.9 4H4v16L9.9 4ZM12 9.9 15.6 20h-2.5l-1.1-3.1H9.4L12 9.9Z" />
-                  </svg>
-                </span>
-                <span>Adobe</span>
-              </li>
-            </ul>
-
             <div className="supported-customers">
               <div className="supported-avatars" aria-hidden="true">
                 <span className="s-avatar s-av-1">
@@ -358,14 +392,11 @@ export default function Home() {
                   <Image src="/avatar-3.webp" alt="" width={140} height={140} />
                 </span>
               </div>
-
               <div className="supported-customers-copy">
-                <h3>
-                  Hundreds Of Happy
-                  <br />
-                  Customers
-                </h3>
-                <p>Design &amp; AI tools to help brands create</p>
+                <h3>Hundreds of Happy Customers</h3>
+                <a className="supported-view-more" href="#testimonials" aria-label="View more customer testimonials">
+                  View more <span aria-hidden="true">&rarr;</span>
+                </a>
               </div>
             </div>
           </div>
@@ -406,9 +437,6 @@ export default function Home() {
           <a href="mailto:haberrydigital@gmail.com">Start a project <span aria-hidden="true">&rarr;</span></a>
         </div>
       </section>
-          </>
-        }
-      />
 
       <section
         className="kasargode-agency"
@@ -438,6 +466,9 @@ export default function Home() {
           </a>
         </div>
       </section>
+          </>
+        }
+      />
 
       <WhatWeMakeSection />
 

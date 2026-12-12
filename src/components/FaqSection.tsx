@@ -57,11 +57,13 @@ export function FaqSection() {
         {/* Left Column: Heading + Warm Chat Card */}
         <div className="faq-left">
           <div className="faq-heading-block">
-            <span className="faq-eyebrow">FAQ</span>
-            <h2 id="faq-title">
+            <h2 id="faq-title" className="faq-eyebrow">
+              FAQ
+            </h2>
+            <h3 className="faq-subtitle">
               Questions,
               <span>answered.</span>
-            </h2>
+            </h3>
             <p className="faq-subtext">
               Still unsure? Our Kasargode studio team replies within one
               business day.

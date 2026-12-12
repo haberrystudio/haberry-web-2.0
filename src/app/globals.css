@@ -1580,21 +1580,21 @@ body {
 }
 
 .kasargode-eyebrow {
-  display: inline-block;
+  display: block;
   margin-bottom: 10px;
-  font-size: 11px;
+  font-size: clamp(28px, 3vw, 42px);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(22, 24, 26, 0.68);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #16181a;
 }
 
-.kasargode-agency h2 {
-  font-size: clamp(26px, 2.85vw, 42px);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.032em;
-  color: #16181a;
+.kasargode-subtitle {
+  font-size: clamp(17px, 1.65vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: rgba(22, 24, 26, 0.86);
 }
 
 .kasargode-agency p {
@@ -1701,13 +1701,13 @@ body {
 
 .cm-eyebrow {
   display: block;
-  margin-bottom: 18px;
+  margin-bottom: clamp(18px, 2.6vw, 30px);
   text-align: center;
-  font-size: 11px;
+  font-size: clamp(28px, 3vw, 42px);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #6b7280;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #0b0e14;
 }
 
 .cm-dot {
@@ -2704,24 +2704,20 @@ body {
   align-items: center;
 }
 
-.clients-pill {
-  display: inline-block;
-  padding: 5px 12px;
-  border-radius: 6px;
-  background: #f9dfd7;
-  color: #8f4739;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+.clients-title {
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #0b0e14;
 }
 
-.clients-header h2 {
-  margin-top: 16px;
-  font-size: clamp(28px, 3.4vw, 46px);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.032em;
-  color: #0e161d;
+.clients-subtitle {
+  margin-top: 8px;
+  font-size: clamp(14px, 1.25vw, 17px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: #4b5563;
 }
 
 .clients-marquee {
@@ -3110,29 +3106,26 @@ body {
   text-align: center;
 }
 
-.tm-pill {
-  display: inline-block;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: #f1f3f5;
-  color: #374151;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.tm-center-copy h2 {
-  margin-top: 16px;
-  font-size: clamp(26px, 3vw, 40px);
+.tm-title {
+  font-size: clamp(28px, 3vw, 42px);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.05;
   letter-spacing: -0.03em;
-  color: #111827;
+  color: #0b0e14;
 }
 
-.tm-center-copy h2 span {
-  display: block;
+.tm-subtitle {
+  margin-top: 10px;
+  font-size: clamp(16px, 1.45vw, 21px);
   font-weight: 600;
-  color: #9ca3af;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: #374151;
+}
+
+.tm-subtitle span {
+  font-weight: 500;
+  color: #6b7280;
 }
 
 .tm-desc {
@@ -3196,11 +3189,11 @@ body {
 
 .our-team-section h2 {
   margin: 0 16px clamp(18px, 2.4vw, 30px);
-  color: #252b33;
-  font-size: clamp(2rem, 3.5vw, 3.1rem);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  color: #0b0e14;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   text-align: center;
 }
 
@@ -3241,23 +3234,24 @@ body {
 }
 
 .faq-eyebrow {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: #6b7280;
+  display: block;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #0b0e14;
 }
 
-.faq-heading-block h2 {
+.faq-subtitle {
   margin-top: 10px;
-  font-size: clamp(32px, 3.3vw, 46px);
-  font-weight: 650;
-  line-height: 1.06;
-  letter-spacing: -0.032em;
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   color: #111827;
 }
 
-.faq-heading-block h2 span {
+.faq-subtitle span {
   display: block;
   color: #9ca3af;
 }

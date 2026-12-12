@@ -149,12 +149,14 @@ export function TestimonialsSection() {
 
       {/* Centered Editorial Copy Above Images */}
       <div className="tm-center-copy">
-        <span className="tm-pill">Testimonials</span>
-
-        <h2 id="testimonials-title">
-          Trusted by leaders
-          <span>from various industries</span>
+        <h2 id="testimonials-title" className="tm-title">
+          Testimonials
         </h2>
+
+        <h3 className="tm-subtitle">
+          Trusted by leaders{" "}
+          <span>from various industries</span>
+        </h3>
 
         <p className="tm-desc">
           Learn why professionals trust Haberry Studio to craft memorable

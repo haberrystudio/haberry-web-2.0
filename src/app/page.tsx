@@ -445,10 +445,12 @@ export default function Home() {
         aria-labelledby="kasargode-agency-title"
       >
         <div className="kasargode-agency-inner">
-          <span className="kasargode-eyebrow">About Us</span>
-          <h2 id="kasargode-agency-title">
-            Best Digital Marketing Agency in Kasargode, Kerala
+          <h2 id="kasargode-agency-title" className="kasargode-eyebrow">
+            About Us
           </h2>
+          <h3 className="kasargode-subtitle">
+            Best Digital Marketing Agency in Kasargode, Kerala
+          </h3>
           <p>
             Haberry Studio is the best digital marketing agency in Kasargode for
             brands that want measurable growth, not just good-looking posts.
@@ -548,12 +550,12 @@ export default function Home() {
         aria-labelledby="clients-title"
       >
         <div className="clients-header">
-          <span className="clients-pill">our clients</span>
-          <h2 id="clients-title">
-            Trusted by high-growth
-            <br />
-            brands across industries
+          <h2 id="clients-title" className="clients-title">
+            Our Clients
           </h2>
+          <p className="clients-subtitle">
+            Trusted by high-growth brands across industries
+          </p>
         </div>
 
         <div className="clients-marquee" aria-label="Client logos">

@@ -4451,3 +4451,174 @@ body {
     font-size: 12px;
   }
 }
+
+/* Clients Dedicated Page (/clients) */
+.clients-hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 12px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(53, 38, 24, 0.14);
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(8px);
+}
+
+.clients-hero-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.clients-hero-avatars img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  margin-left: -10px;
+}
+
+.clients-hero-avatars img:first-child {
+  margin-left: 0;
+}
+
+.clients-hero-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  margin: 0;
+}
+
+.clients-hero-metric {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.clients-hero-metric dt {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #6e5640;
+}
+
+.clients-hero-metric dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #352618;
+}
+
+.clients-work-icon svg {
+  width: 26px;
+  height: 26px;
+  color: #764013;
+}
+
+.clients-happy-band {
+  background: #f8f9fb;
+  padding: clamp(48px, 6vw, 84px) clamp(20px, 6vw, 96px);
+  border-top: 1px solid #e9eef5;
+}
+
+.clients-happy-inner {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+}
+
+.clients-industry-pills {
+  list-style: none;
+  margin: clamp(24px, 3vw, 34px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.clients-industry-pills li {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(53, 38, 24, 0.14);
+  background: #ffffff;
+  color: #352618;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.clients-stories-grid {
+  list-style: none;
+  margin: clamp(28px, 3.6vw, 42px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.clients-story-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid #e5ebf3;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+}
+
+.clients-story-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.clients-story-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f7e9d5;
+  flex-shrink: 0;
+}
+
+.clients-story-head h3 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0b0e14;
+}
+
+.clients-story-person {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.clients-story-tag {
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.clients-story-quote {
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: #334155;
+}
+
+@media (max-width: 1024px) {
+  .clients-stories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .clients-stories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clients-industry-pills {
+    justify-content: flex-start;
+  }
+}

@@ -5,5 +5,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${site.url}/` },
     { url: `${site.url}/tools` },
+    { url: `${site.url}/clients` },
   ];
 }

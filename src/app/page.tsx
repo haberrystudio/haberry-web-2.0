@@ -426,9 +426,14 @@ export default function Home() {
               </div>
               <div className="supported-customers-copy">
                 <h3>Hundreds of Happy Customers</h3>
-                <a className="supported-view-more" href="#testimonials" aria-label="View more customer testimonials">
-                  View more <span aria-hidden="true">&rarr;</span>
-                </a>
+                <Link
+                  href="/clients"
+                  className="supported-view-more"
+                  aria-label="View more happy customers and client works"
+                >
+                  <span>View more</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
               </div>
             </div>
           </div>

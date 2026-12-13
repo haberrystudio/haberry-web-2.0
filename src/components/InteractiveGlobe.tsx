@@ -26,6 +26,7 @@ export function InteractiveGlobe() {
     let resumeTimer = 0;
     let targetAngle: number | null = null;
     let markerFrame = 0;
+    let requestedMetadata = false;
 
     function positionMarker(time: number) {
       const duration = Number.isFinite(player.duration) ? player.duration : 24;
@@ -72,6 +73,12 @@ export function InteractiveGlobe() {
       const current = Number.isFinite(player.duration) ? player.currentTime / player.duration * 360 : 0;
       targetAngle = ((targetAngle ?? current) + degrees) % 360;
       if (targetAngle < 0) targetAngle += 360;
+      if (player.readyState === 0 && !requestedMetadata) {
+        requestedMetadata = true;
+        player.preload = "metadata";
+        player.load();
+        return;
+      }
       seek();
     }
 
@@ -79,7 +86,7 @@ export function InteractiveGlobe() {
       window.clearTimeout(resumeTimer);
       resumeTimer = window.setTimeout(() => {
         resumeTimer = 0;
-        targetAngle = null;
+        if (Number.isFinite(player.duration)) targetAngle = null;
         playback();
       }, 500);
     }
@@ -154,7 +161,7 @@ export function InteractiveGlobe() {
 
   return (
     <div className="global-reach-globe">
-      <video ref={videoRef} muted playsInline loop preload="metadata" tabIndex={0}
+      <video ref={videoRef} muted playsInline loop preload="none" tabIndex={0}
         aria-label="Globe marking Haberry Studio in Kasaragod, Kerala, India. Rotate by dragging, scrolling, or using the left and right arrow keys."
         src="/global-earth.mp4" poster="/global-earth.webp" width={768} height={768} />
       <span ref={locationRef} className="global-reach-location" aria-hidden="true">

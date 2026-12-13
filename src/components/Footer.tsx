@@ -75,32 +75,6 @@ export function Footer() {
           </a>
 
           <a
-            href="https://instagram.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="footer-social-btn"
-            aria-label="Instagram"
-          >
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <rect x="3.5" y="3.5" width="13" height="13" rx="3.8" />
-              <circle cx="10" cy="10" r="3.1" />
-              <circle cx="13.8" cy="6.2" r="0.8" fill="currentColor" stroke="none" />
-            </svg>
-          </a>
-
-          <a
-            href="https://facebook.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="footer-social-btn"
-            aria-label="Facebook"
-          >
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M11.6 17.5v-6.6h2.2l.4-2.6h-2.6V6.7c0-.7.2-1.3 1.3-1.3h1.4V3.1c-.3 0-1.1-.1-2.1-.1-2.1 0-3.4 1.2-3.4 3.5v1.8H6.5v2.6h2.3v6.6h2.8Z" />
-            </svg>
-          </a>
-
-          <a
             href="mailto:haberrydigital@gmail.com"
             className="footer-social-btn"
             aria-label="Email Haberry Studio"
@@ -127,7 +101,7 @@ export function Footer() {
         Haberry Studio<span aria-hidden="true">✦</span>
       </a>
       <Image
-        src="/footer-foreground.png"
+        src="/footer-foreground.webp"
         alt=""
         fill
         sizes="100vw"

@@ -153,10 +153,10 @@ export function TestimonialsSection() {
           Testimonials
         </h2>
 
-        <h3 className="tm-subtitle">
+        <p className="tm-subtitle">
           Trusted by leaders{" "}
           <span>from various industries</span>
-        </h3>
+        </p>
 
         <p className="tm-desc">
           Learn why professionals trust Haberry Studio to craft memorable

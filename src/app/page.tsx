@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import { site } from "@/lib/site";
 import { ContactSection } from "@/components/ContactSection";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import { HeroCurtainReveal } from "@/components/HeroCurtainReveal";
 import { InteractiveGlobe } from "@/components/InteractiveGlobe";
+import { MobileBottomBar } from "@/components/MobileBottomBar";
 import { Navbar } from "@/components/Navbar";
 import { OurTeamSection } from "@/components/OurTeamSection";
 import { OurWorksSection } from "@/components/OurWorksSection";
@@ -62,6 +65,55 @@ const MORE_TOOLS = [
   { name: "Cloudflare", logo: "logos/cloudflare-icon" },
 ];
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    locale: "en_IN",
+    title: site.title,
+    description: site.description,
+    images: [{ url: "/haberry-social.jpg", width: 1200, height: 630, alt: "Haberry Studio, digital agency in Kasaragod" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+    images: [{ url: "/haberry-social.jpg", alt: "Haberry Studio, digital agency in Kasaragod" }],
+  },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      url: `${site.url}/`,
+      description: site.description,
+      logo: `${site.url}/logos/haberry-wordmark.webp`,
+      email: site.email,
+      telephone: site.phone,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Kasaragod",
+        addressRegion: "Kerala",
+        addressCountry: "IN",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.name,
+      inLanguage: "en-IN",
+      publisher: { "@id": `${site.url}/#organization` },
+    },
+  ],
+};
+
 function ToolLogo({ name, logo, color }: { name: string; logo: string; color?: string }) {
   const source = logo.startsWith("https://")
     ? logo
@@ -77,6 +129,10 @@ function ToolLogo({ name, logo, color }: { name: string; logo: string; color?: s
 export default function Home() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <Navbar />
       <HeroCurtainReveal
         hero={
@@ -101,10 +157,10 @@ export default function Home() {
           HABERRY
         </div>
 
-        <div className="hero-centerpiece" aria-hidden="true">
+        <div className="hero-centerpiece">
           <Image
             src="/hero-coffee-cat.webp"
-            alt=""
+            alt="Gray cat wearing sunglasses and holding a takeaway coffee cup"
             fill
             preload
             sizes="(max-width: 310px) 164px, (max-width: 540px) 53vw, (max-width: 768px) 286px, (max-width: 1024px) 56vw, 560px"
@@ -146,7 +202,7 @@ export default function Home() {
                 alt=""
                 width={140}
                 height={140}
-                preload
+                sizes="32px"
               />
             </span>
             <span className="avatar av-2">
@@ -155,7 +211,7 @@ export default function Home() {
                 alt=""
                 width={140}
                 height={140}
-                preload
+                sizes="32px"
               />
             </span>
             <span className="avatar av-3">
@@ -164,7 +220,7 @@ export default function Home() {
                 alt=""
                 width={140}
                 height={140}
-                preload
+                sizes="32px"
               />
             </span>
           </div>
@@ -179,7 +235,7 @@ export default function Home() {
           <div className="studio-orb-wrap" aria-hidden="true">
             <picture>
               <source
-                media="(prefers-reduced-motion: no-preference)"
+                media="(min-width: 769px) and (prefers-reduced-motion: no-preference)"
                 srcSet="/hero-globe-rotation.webp"
               />
               <Image
@@ -187,7 +243,6 @@ export default function Home() {
                 alt=""
                 width={180}
                 height={180}
-                loading="eager"
                 className="studio-orb-img"
               />
             </picture>
@@ -207,10 +262,10 @@ export default function Home() {
               <span className="sc-title">Brand &amp; Design</span>
               <span className="sc-brand">
                 <Image
-                  src="/logos/haberry_wordmark_transparent.png"
+                  src="/logos/haberry-wordmark-light.webp"
                   alt="haberry"
-                  width={2056}
-                  height={765}
+                  width={640}
+                  height={238}
                   className="sc-brand-logo"
                 />
               </span>
@@ -220,10 +275,10 @@ export default function Home() {
               <span className="sc-title">Web &amp; Software</span>
               <span className="sc-brand">
                 <Image
-                  src="/logos/Bold Black Haberry Wordmark-Photoroom.png"
+                  src="/logos/haberry-wordmark.webp"
                   alt="haberry"
-                  width={2057}
-                  height={765}
+                  width={640}
+                  height={238}
                   className="sc-brand-logo"
                 />
               </span>
@@ -234,10 +289,10 @@ export default function Home() {
                 <span className="sc-title">Digital Marketing</span>
                 <span className="sc-brand">
                   <Image
-                    src="/logos/haberry_wordmark_transparent.png"
+                    src="/logos/haberry-wordmark-light.webp"
                     alt="haberry"
-                    width={2056}
-                    height={765}
+                    width={640}
+                    height={238}
                     className="sc-brand-logo sc-brand-logo-lg"
                   />
                 </span>
@@ -444,21 +499,18 @@ export default function Home() {
         aria-labelledby="kasargode-agency-title"
       >
         <div className="kasargode-agency-inner">
-          <h2 id="kasargode-agency-title" className="kasargode-eyebrow">
-            About Us
+          <p className="kasargode-eyebrow">About Us</p>
+          <h2 id="kasargode-agency-title" className="kasargode-subtitle">
+            Digital Marketing Agency in Kasaragod, Kerala
           </h2>
-          <h3 className="kasargode-subtitle">
-            Best Digital Marketing Agency in Kasargode, Kerala
-          </h3>
           <p>
-            Haberry Studio is the best digital marketing agency in Kasargode for
-            brands that want measurable growth, not just good-looking posts.
-            From our Kasargode studio, we run SEO, social media marketing,
-            performance campaigns, and content production, backed by branding,
-            web development, and custom software under one roof. Known as a
-            creative digital studio in Kasargode, we work with local startups
-            and global brands alike, building strategies around your goals and
-            reporting on what actually moves the needle.
+            Haberry Studio helps brands grow through
+            {" "}<a className="agency-inline-link" href="#service-marketing">SEO and paid campaigns</a>,
+            social media, and content production. From our Kasaragod studio,
+            we also build brand identities, websites, and custom software for
+            startups and established businesses. Explore
+            {" "}<a className="agency-inline-link" href="#works">our design work</a> or see
+            {" "}<a className="agency-inline-link" href="#process">how we run a project</a>.
           </p>
           <a className="agency-cta" href="mailto:haberrydigital@gmail.com">
             <span className="agency-cta-pill">Get a Free Strategy Call</span>
@@ -631,6 +683,7 @@ export default function Home() {
       <FaqSection />
       <ContactSection />
       <Footer />
+      <MobileBottomBar />
     </main>
   );
 }

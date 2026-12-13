@@ -60,10 +60,10 @@ export function Navbar() {
           onClick={() => setMenuOpen(false)}
         >
           <Image
-            src="/logos/Bold Black Haberry Wordmark-Photoroom.png"
+            src="/logos/haberry-wordmark.webp"
             alt="haberry"
-            width={2057}
-            height={765}
+            width={640}
+            height={238}
             preload
             className="studio-wordmark-img"
           />

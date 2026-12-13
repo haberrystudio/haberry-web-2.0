@@ -22,7 +22,7 @@ export function ContactSection() {
     >
       <div className="contact-inner">
         {/* Left Column */}
-        <div className="contact-left">
+        <div className="contact-left" data-reveal="rise">
           <div>
             <h2 id="contact-title" className="contact-headline">
               Ready?
@@ -83,7 +83,7 @@ export function ContactSection() {
         </div>
 
         {/* Right White Form Card */}
-        <div className="contact-form-card">
+        <div className="contact-form-card" data-reveal="next">
           <h3>
             Leave your contacts
             <br />

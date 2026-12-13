@@ -217,7 +217,7 @@ export function WhatWeMakeSection() {
     >
       <CollageDoodles />
       <div className="creative-mines-inner">
-        <h2 id="creative-mines-title" className="cm-eyebrow">
+        <h2 id="creative-mines-title" className="cm-eyebrow" data-reveal="rise">
           What We Make
         </h2>
         {/* Decorative confetti dots */}
@@ -229,7 +229,7 @@ export function WhatWeMakeSection() {
         <span className="cm-dot cm-dot-6" aria-hidden="true" />
 
         {/* Main 4-row pill & metaball collage */}
-        <div className="cm-collage">
+        <div className="cm-collage" data-reveal="next">
           <p className="sr-only">Creative Minds Make This</p>
 
           <CollageBackdrop />

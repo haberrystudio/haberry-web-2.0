@@ -55,7 +55,7 @@ export function FaqSection() {
     <section className="faq-section" id="faq" aria-labelledby="faq-title">
       <div className="faq-inner">
         {/* Left Column: Heading + Warm Chat Card */}
-        <div className="faq-left">
+        <div className="faq-left" data-reveal="rise">
           <div className="faq-heading-block">
             <p className="faq-eyebrow">
               FAQ
@@ -101,7 +101,7 @@ export function FaqSection() {
         </div>
 
         {/* Right Column: Interactive Accordion */}
-        <div className="faq-list" role="region" aria-label="Frequently asked questions">
+        <div className="faq-list" data-reveal="next" role="region" aria-label="Frequently asked questions">
           {FAQS.map((item) => {
             const isOpen = openId === item.id;
 

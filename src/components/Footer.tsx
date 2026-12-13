@@ -59,7 +59,7 @@ export function Footer() {
         <span className="footer-dot footer-dot-4" />
       </div>
 
-      <div className="footer-top-strip">
+      <div className="footer-top-strip" data-reveal="next">
         <div className="footer-socials" aria-label="Haberry Studio social and contact links">
           <a
             href="https://wa.me/918590186881"
@@ -97,7 +97,7 @@ export function Footer() {
         </div>
       </div>
 
-      <a className="footer-wordmark" href="#home" aria-label="Haberry Studio home">
+      <a className="footer-wordmark" data-reveal="rise" href="#home" aria-label="Haberry Studio home">
         Haberry Studio<span aria-hidden="true">✦</span>
       </a>
       <Image

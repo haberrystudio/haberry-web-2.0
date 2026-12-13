@@ -1,9 +1,9 @@
 export const site = {
   name: "Haberry Studio",
   url: "https://www.haberrystudio.com",
-  title: "Digital Marketing & Web Design in Kasaragod | Haberry Studio",
+  title: "Haberry Studio",
   description:
-    "Haberry Studio is a digital agency in Kasaragod, Kerala, offering SEO, paid ads, branding, web design, e-commerce, content production, and custom software.",
+    "Best digital marketing agency in Kasaragod, Kerala. Haberry Studio grows brands with SEO, paid ads, branding, web design, and custom software. Call +918590186881.",
   email: "haberrydigital@gmail.com",
   phone: "+918590186881",
 } as const;

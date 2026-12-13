@@ -148,7 +148,7 @@ export function TestimonialsSection() {
       </div>
 
       {/* Centered Editorial Copy Above Images */}
-      <div className="tm-center-copy">
+      <div className="tm-center-copy" data-reveal="rise">
         <h2 id="testimonials-title" className="tm-title">
           Testimonials
         </h2>
@@ -183,7 +183,7 @@ export function TestimonialsSection() {
       </div>
 
       {/* Edge-to-edge flowing zig-zag portrait ribbon */}
-      <div className="tm-marquee-wrap" aria-label="Client leader portraits">
+      <div className="tm-marquee-wrap" data-reveal="next" aria-label="Client leader portraits">
         <div className="tm-marquee-track">
           {[0, 1].map((dup) => (
             <div

@@ -74,13 +74,25 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: site.title,
     description: site.description,
-    images: [{ url: "/haberry-social.jpg", width: 1200, height: 630, alt: "Haberry Studio, digital agency in Kasaragod" }],
+    images: [
+      {
+        url: "/haberry-social.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Haberry Studio — Best Digital Marketing Agency in Kasaragod",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
-    images: [{ url: "/haberry-social.jpg", alt: "Haberry Studio, digital agency in Kasaragod" }],
+    images: [
+      {
+        url: "/haberry-social.jpg",
+        alt: "Haberry Studio — Best Digital Marketing Agency in Kasaragod",
+      },
+    ],
   },
 };
 
@@ -88,14 +100,16 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": `${site.url}/#organization`,
       name: site.name,
       url: `${site.url}/`,
       description: site.description,
-      logo: `${site.url}/logos/haberry-wordmark.webp`,
+      image: `${site.url}/haberry-social.jpg`,
+      logo: `${site.url}/icon.png`,
       email: site.email,
       telephone: site.phone,
+      areaServed: ["Kasaragod", "Kerala", "India"],
       address: {
         "@type": "PostalAddress",
         addressLocality: "Kasaragod",
@@ -108,6 +122,7 @@ const structuredData = {
       "@id": `${site.url}/#website`,
       url: `${site.url}/`,
       name: site.name,
+      description: site.description,
       inLanguage: "en-IN",
       publisher: { "@id": `${site.url}/#organization` },
     },
@@ -404,7 +419,7 @@ export default function Home() {
           <>
       <section className="supported-section" aria-labelledby="popular-tools-title">
         <div className="supported-inner">
-          <div className="supported-toolkit">
+          <div className="supported-toolkit" data-reveal="rise">
             <h2 id="popular-tools-title" className="supported-heading">Popular Tools We Use</h2>
             <ul className="supported-tools">
               {POPULAR_TOOLS.map((tool) => <ToolLogo key={tool.name} {...tool} />)}
@@ -420,7 +435,7 @@ export default function Home() {
             </details>
           </div>
 
-          <div className="supported-results">
+          <div className="supported-results" data-reveal="next">
             <dl className="supported-metrics">
               <div className="supported-metric">
                 <dt>Clients</dt>
@@ -478,7 +493,7 @@ export default function Home() {
             fill="#10314b"
           />
         </svg>
-        <div className="global-reach-panel">
+        <div className="global-reach-panel" data-reveal="rise">
           <svg
             className="global-reach-cutout"
             viewBox="0 0 280 130"
@@ -498,17 +513,19 @@ export default function Home() {
         id="about-us"
         aria-labelledby="kasargode-agency-title"
       >
-        <div className="kasargode-agency-inner">
+        <div className="kasargode-agency-inner" data-reveal="rise">
           <p className="kasargode-eyebrow">About Us</p>
           <h2 id="kasargode-agency-title" className="kasargode-subtitle">
-            Digital Marketing Agency in Kasaragod, Kerala
+            Best Digital Marketing Agency in Kasaragod, Kerala
           </h2>
           <p>
-            Haberry Studio helps brands grow through
+            Haberry Studio is the best digital marketing agency in Kasaragod
+            helping brands grow through
             {" "}<a className="agency-inline-link" href="#service-marketing">SEO and paid campaigns</a>,
             social media, and content production. From our Kasaragod studio,
             we also build brand identities, websites, and custom software for
-            startups and established businesses. Explore
+            startups and established businesses&mdash;reach us at
+            {" "}<a className="agency-inline-link" href={`tel:${site.phone}`}>{site.phone}</a>. Explore
             {" "}<a className="agency-inline-link" href="#works">our design work</a> or see
             {" "}<a className="agency-inline-link" href="#process">how we run a project</a>.
           </p>
@@ -535,12 +552,12 @@ export default function Home() {
         aria-labelledby="process-title"
       >
         <div className="process-card-shell">
-          <h2 id="process-title" className="process-heading">
+          <h2 id="process-title" className="process-heading" data-reveal="rise">
             OUR PROCESS
           </h2>
 
           <div className="process-grid">
-            <article className="process-step process-step-amber">
+            <article className="process-step process-step-amber" data-reveal="rise">
               <div className="process-step-top">
                 <h3>Discover</h3>
                 <p>
@@ -553,7 +570,7 @@ export default function Home() {
               </span>
             </article>
 
-            <article className="process-step process-step-gray">
+            <article className="process-step process-step-gray" data-reveal="next">
               <div className="process-step-top">
                 <h3>Design</h3>
                 <p>
@@ -566,7 +583,7 @@ export default function Home() {
               </span>
             </article>
 
-            <article className="process-step process-step-black">
+            <article className="process-step process-step-black" data-reveal="middle">
               <div className="process-step-top">
                 <h3>Build</h3>
                 <p>
@@ -579,7 +596,7 @@ export default function Home() {
               </span>
             </article>
 
-            <article className="process-step process-step-gray">
+            <article className="process-step process-step-gray" data-reveal="last">
               <div className="process-step-top">
                 <h3>Launch</h3>
                 <p>
@@ -600,7 +617,7 @@ export default function Home() {
         id="clients"
         aria-labelledby="clients-title"
       >
-        <div className="clients-header">
+        <div className="clients-header" data-reveal="rise">
           <h2 id="clients-title" className="clients-title">
             Our Clients
           </h2>
@@ -609,7 +626,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="clients-marquee" aria-label="Client logos">
+        <div className="clients-marquee" data-reveal="next" aria-label="Client logos">
           {/* Row 1: Flows left */}
           <div className="clients-marquee-row">
             <div className="clients-track clients-track-left">
@@ -668,7 +685,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="clients-cta-wrap">
+        <div className="clients-cta-wrap" data-reveal="last">
           <a href="#works" className="clients-cta">
             <span>See our clients</span>
             <span className="clients-cta-box" aria-hidden="true">

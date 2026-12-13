@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { SERVICES } from "@/components/ServicesSection";
+import { SERVICES } from "@/content/services";
 
 interface WorkPreview {
   title: string;
@@ -88,7 +88,7 @@ export function OurWorksSection() {
     >
       <div className="our-works-shell">
         {/* Top Header */}
-        <div className="ow-header">
+        <div className="ow-header" data-reveal="rise">
           <div className="ow-title-block">
             <h2 id="our-works-title">Our Works</h2>
             <p>Selected projects in web design, branding, and creative posters</p>
@@ -97,7 +97,7 @@ export function OurWorksSection() {
         </div>
 
         {/* Search */}
-        <div className="ow-toolbar">
+        <div className="ow-toolbar" data-reveal="next">
           <div
             className="ow-search"
             onBlur={(event) => {
@@ -155,7 +155,7 @@ export function OurWorksSection() {
             </button>
           </div>
         ) : (
-          <div className="ow-cards">
+          <div className="ow-cards" data-reveal="middle">
             {visibleWorks.map((work) => (
               <article key={work.id} className={`ow-card ow-card-${work.theme}`}>
                 <Image

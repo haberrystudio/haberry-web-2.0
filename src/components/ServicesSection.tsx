@@ -3,51 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
-interface ServiceDeckItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  bg: string;
-  image: string;
-}
-
-export const SERVICES: ServiceDeckItem[] = [
-  {
-    id: "ecommerce",
-    title: "E-Commerce",
-    subtitle: "Sales & D2C Growth",
-    bg: "#d89433",
-    image: "/service-ecommerce-3d.webp",
-  },
-  {
-    id: "marketing",
-    title: "Digital Marketing",
-    subtitle: "SEO, Ads & Growth",
-    bg: "#e37a74",
-    image: "/service-marketing-3d.webp",
-  },
-  {
-    id: "software",
-    title: "Software Dev",
-    subtitle: "Websites, Mobile Apps (iOS & Android), ERP, SaaS & CRM",
-    bg: "#189bad",
-    image: "/service-software-3d.webp",
-  },
-  {
-    id: "branding",
-    title: "Branding",
-    subtitle: "Identity & Visuals",
-    bg: "#5bd75d",
-    image: "/service-branding-3d.webp",
-  },
-  {
-    id: "content",
-    title: "Content Creation",
-    subtitle: "Reels & Production",
-    bg: "#1b3fa0",
-    image: "/service-content-3d.webp",
-  },
-];
+import { SERVICES } from "@/content/services";
 
 export function ServicesSection() {
   const [activeIndex, setActiveIndex] = useState(2);
@@ -68,7 +24,7 @@ export function ServicesSection() {
       </div>
 
       <div className="services-showcase-inner">
-        <h2 id="services-showcase-title" className="srv-headline">
+        <h2 id="services-showcase-title" className="srv-headline" data-reveal="rise">
           Our Services
           <br />
           <span className="srv-headline-sub">
@@ -76,13 +32,13 @@ export function ServicesSection() {
           </span>
         </h2>
 
-        <p className="srv-subtitle">
+        <p className="srv-subtitle" data-reveal="next">
           From custom websites, ERP, SaaS, and CRM systems to branding,
           digital marketing, content creation, and e-commerce sales growth.
         </p>
 
         {/* Original 5-card Fanned Horizontal Arc */}
-        <div className="srv-deck-viewport">
+        <div className="srv-deck-viewport" data-reveal="middle">
           <div className="srv-deck" role="list">
             {SERVICES.map((service, index) => {
               const isActive = activeIndex === index;

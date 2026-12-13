@@ -101,15 +101,14 @@ export default function Home() {
           HABERRY
         </div>
 
-        <div className="hero-bird" aria-hidden="true">
+        <div className="hero-centerpiece" aria-hidden="true">
           <Image
-            src="/haberry-macaw.webp"
+            src="/hero-coffee-cat.webp"
             alt=""
             fill
             preload
-            sizes="(max-width: 768px) 84vw, 44vw"
+            sizes="(max-width: 768px) 45vw, (max-width: 1024px) 56vw, 560px"
           />
-          <div className="hero-bird-mist" />
         </div>
 
         {/* Stepped glowing connector circuit & central pulse node */}

@@ -8,9 +8,9 @@ export function GET() {
   );
 
   const content = [
-    "# HABERRY",
+    `# ${site.name}`,
     "",
-    "> Digital and creative agency based in Kasaragod, Kerala, India.",
+    `> ${site.description}`,
     "",
     "## Company",
     "",

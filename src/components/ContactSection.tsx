@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { SocialLinks } from "@/components/SocialLinks";
 
 function buildContactWhatsAppUrl(name: string, email: string, whatsapp: string) {
   const details = [
@@ -64,21 +65,7 @@ export function ContactSection() {
 
               <div className="contact-socials-block">
                 <span className="contact-channel-label">Socials</span>
-                <div className="contact-socials" aria-label="Social media links">
-                  <a
-                    href="https://wa.me/918590186881"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-social-btn"
-                    aria-label="WhatsApp"
-                  >
-                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M10 2.8a7 7 0 0 0-6.1 10.4L3 17l3.9-.9A7 7 0 1 0 10 2.8Z" />
-                      <path d="M7.8 7.5c.3-.5.7-.5 1-.1l.6 1c.2.3.1.6-.1.9l-.3.4c.4.8 1.1 1.4 1.9 1.8l.4-.3c.3-.2.6-.3.9-.1l1 .6c.4.3.4.7-.1 1-.6.4-1.5.5-2.4.1a6.6 6.6 0 0 1-3.1-3.1c-.4-.9-.3-1.8.2-2.2Z" />
-                    </svg>
-                  </a>
-
-                </div>
+                <SocialLinks variant="contact" />
               </div>
             </div>
           </div>

@@ -89,6 +89,14 @@ const structuredData = {
       logo: `${site.url}/icon.png`,
       email: site.email,
       telephone: site.phone,
+      sameAs: [
+        site.socials.instagram,
+        site.socials.facebook,
+        site.socials.linkedin,
+        site.socials.x,
+        site.socials.youtube,
+        site.socials.reddit,
+      ],
       areaServed: ["Kasaragod", "Kerala", "India"],
       address: {
         "@type": "PostalAddress",

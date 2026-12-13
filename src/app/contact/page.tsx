@@ -7,6 +7,7 @@ import {
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { SocialLinks } from "@/components/SocialLinks";
 import { StudioMapSection } from "@/components/StudioMapSection";
 import { site } from "@/lib/site";
 
@@ -306,6 +307,11 @@ export default function ContactPage() {
               </div>
             </li>
           </ul>
+
+          <div className="contact-page-socials-wrap">
+            <h3>Follow &amp; Connect Everywhere</h3>
+            <SocialLinks variant="page" showLabels />
+          </div>
         </div>
       </section>
 

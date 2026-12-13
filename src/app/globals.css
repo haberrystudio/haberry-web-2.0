@@ -947,7 +947,7 @@ body {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto;
+    grid-template-rows: auto auto auto;
     align-content: space-between;
     align-items: start;
     gap: 4px;
@@ -960,9 +960,15 @@ body {
     grid-column: 1;
     grid-row: 1;
     align-self: start;
-    margin-top: clamp(12px, 2.5svh, 22px);
-    font-size: clamp(46px, 15.5vw, 92px);
+    margin-top: clamp(24px, 4.5svh, 40px);
+    font-size: clamp(56px, 19.5vw, 120px);
     line-height: 0.88;
+    background-image: linear-gradient(180deg, #fff 16%, rgb(255 255 255 / 75%) 64%, rgb(255 255 255 / 14%) 100%);
+  }
+
+  .hero-atmosphere {
+    inset: 6% -2% 24%;
+    background: radial-gradient(ellipse, rgb(255 255 255 / 94%) 0%, rgb(255 247 231 / 54%) 50%, transparent 79%);
   }
 
   .hero-centerpiece {
@@ -975,9 +981,13 @@ body {
     grid-row: 1;
     justify-self: center;
     align-self: start;
-    width: clamp(148px, 45vw, 240px);
-    height: clamp(140px, 26.5svh, 242px);
-    margin-top: clamp(24px, 5.5svh, 40px);
+    width: clamp(192px, 62vw, 330px);
+    height: clamp(188px, 34svh, 318px);
+    margin-top: clamp(38px, 8svh, 62px);
+  }
+
+  .hero-centerpiece img {
+    mask-image: linear-gradient(to bottom, #000 60%, transparent 91%);
   }
 
   .hero-circuit {
@@ -986,17 +996,30 @@ body {
 
   .hero-proof-pill {
     position: absolute;
-    top: clamp(88px, 15svh, 142px);
-    left: 55%;
+    top: clamp(150px, 25svh, 224px);
+    left: 57%;
     margin: 0;
-    padding: 4px 10px 4px 6px;
-    gap: 7px;
+    padding: 3px 8px 3px 5px;
+    gap: 5px;
     z-index: 8;
   }
 
   .proof-avatars .avatar {
-    width: 20px;
-    height: 20px;
+    width: 17px;
+    height: 17px;
+    border-width: 1.5px;
+  }
+
+  .proof-avatars .avatar + .avatar {
+    margin-left: -6px;
+  }
+
+  .proof-copy strong {
+    font-size: 11px;
+  }
+
+  .proof-copy span {
+    font-size: 8.5px;
   }
 
   .hero-copy {
@@ -1005,7 +1028,7 @@ body {
     bottom: auto;
     transform: none;
     grid-column: 1;
-    grid-row: 4;
+    grid-row: 3;
     justify-self: center;
     align-self: end;
     width: fit-content;
@@ -1028,37 +1051,18 @@ body {
     text-shadow: 0 2px 16px rgba(75, 46, 21, 0.36);
   }
 
-  .hero-studio-card,
+  .hero-studio-card {
+    display: none;
+  }
+
   .hero-services {
     position: relative;
     left: auto;
     right: auto;
     top: auto;
     justify-self: center;
-  }
-
-  .hero-studio-card {
     grid-column: 1;
     grid-row: 2;
-    align-self: center;
-    width: clamp(182px, 52vw, 226px);
-    margin: 20px 0 0;
-    padding: 0 15px 14px;
-  }
-
-  .studio-orb-wrap {
-    width: clamp(64px, 17vw, 84px);
-    margin: -28px auto 7px;
-  }
-
-  .studio-card-title {
-    font-size: clamp(11px, 2.95vw, 13px);
-    line-height: 1.28;
-  }
-
-  .hero-services {
-    grid-column: 1;
-    grid-row: 3;
     align-self: center;
     width: clamp(216px, 63vw, 264px);
     margin: 0;

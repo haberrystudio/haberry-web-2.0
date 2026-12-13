@@ -107,7 +107,7 @@ export default function Home() {
             alt=""
             fill
             preload
-            sizes="(max-width: 768px) 45vw, (max-width: 1024px) 56vw, 560px"
+            sizes="(max-width: 310px) 164px, (max-width: 540px) 53vw, (max-width: 768px) 286px, (max-width: 1024px) 56vw, 560px"
           />
         </div>
 

@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import {
+  ALL_CLIENT_COMPANIES,
   CLIENT_INDUSTRIES,
   CLIENT_WORK_TYPES,
   HAPPY_CUSTOMERS,
@@ -57,11 +59,22 @@ export function ClientsShowcase() {
   const [activeCategory, setActiveCategory] = useState<
     "all" | ClientWorkCategory
   >("all");
+  const [clientQuery, setClientQuery] = useState("");
 
   const visibleWorks =
     activeCategory === "all"
       ? CLIENT_WORK_TYPES
       : CLIENT_WORK_TYPES.filter((item) => item.category === activeCategory);
+
+  const normalizedClientQuery = clientQuery.trim().toLowerCase();
+  const visibleClients = normalizedClientQuery
+    ? ALL_CLIENT_COMPANIES.filter(
+        (c) =>
+          c.name.toLowerCase().includes(normalizedClientQuery) ||
+          c.location.toLowerCase().includes(normalizedClientQuery) ||
+          c.work.toLowerCase().includes(normalizedClientQuery),
+      )
+    : ALL_CLIENT_COMPANIES;
 
   return (
     <>
@@ -173,6 +186,44 @@ export function ClientsShowcase() {
               </li>
             ))}
           </ul>
+
+          <div className="clients-roster-block" id="all-clients">
+            <div className="tools-directory-head">
+              <h3>All Our Clients Worldwide ({ALL_CLIENT_COMPANIES.length} Listed Brands)</h3>
+              <p>
+                From Kasaragod, Kochi, Calicut, and across India to UAE, Saudi
+                Arabia, Qatar, USA, UK, Europe, Japan, China, Russia, and
+                Singapore.
+              </p>
+            </div>
+
+            <div className="clients-search-wrap">
+              <input
+                type="search"
+                value={clientQuery}
+                onChange={(e) => setClientQuery(e.target.value)}
+                placeholder="Search clients by brand, city, country, or work..."
+                aria-label="Search all clients"
+                className="clients-search-input"
+              />
+            </div>
+
+            <ul className="clients-roster-grid">
+              {visibleClients.map((client) => (
+                <li key={`${client.name}-${client.location}`} className="clients-roster-item">
+                  <strong>{client.name}</strong>
+                  <span className="clients-roster-work">{client.work}</span>
+                  <span className="clients-roster-loc">{client.location}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="clients-feedback-link-wrap">
+              <Link href="/testimonials" className="tools-hero-primary">
+                Read 105+ Happy Customer Feedbacks <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </>

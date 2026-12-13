@@ -1,10 +1,10 @@
-import { SERVICES } from "@/content/services";
+import { SERVICE_CATALOG } from "@/content/services";
 import { site } from "@/lib/site";
 
 export function GET() {
   const homepage = `${site.url}/`;
-  const serviceLinks = SERVICES.map(
-    ({ id, title, subtitle }) => `- [${title}](${homepage}#service-${id}): ${subtitle}.`,
+  const serviceLinks = SERVICE_CATALOG.map(
+    ({ slug, title, tagline }) => `- [${title}](${site.url}/services/${slug}): ${tagline}.`,
   );
 
   const content = [
@@ -15,13 +15,16 @@ export function GET() {
     "## Company",
     "",
     `- [Homepage](${homepage}): Agency information, frequently asked questions, and contact options.`,
+    `- [All Services](${site.url}/services): Complete guide to every service provided by Haberry Studio, the best digital marketing agency in Kasaragod.`,
+    `- [Clients & Works](${site.url}/clients): 100+ happy customers and software/marketing work types.`,
+    `- [Happy Customer Feedbacks](${site.url}/testimonials): 105+ client reviews across Kerala, India, Gulf, US, UK, Europe & Asia.`,
+    `- [Tools We Use](${site.url}/tools): Complete 25-tool marketing, design, and engineering stack.`,
     `- [Contact](${homepage}#contact): Project inquiries.`,
     `- [Email ${site.email}](mailto:${site.email}): Contact Haberry Studio by email.`,
     `- [Call ${site.phone}](tel:${site.phone}): Contact Haberry Studio by phone.`,
     "",
     "## Services",
     "",
-    `- [Service directory](${homepage}#services): Explore our digital marketing, creative, and software services.`,
     ...serviceLinks,
     "",
     "## Locations",

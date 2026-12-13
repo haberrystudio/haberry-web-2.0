@@ -268,6 +268,43 @@ export const HAPPY_CUSTOMERS: HappyCustomerStory[] = [
   },
 ];
 
+import { CUSTOMER_REVIEWS } from "@/content/testimonials";
+
+export interface ClientRosterItem {
+  name: string;
+  location: string;
+  work: string;
+}
+
+const FEATURED_MARQUEE_CLIENTS: ClientRosterItem[] = [
+  { name: "CADENCE", location: "Bengaluru, India", work: "Brand Identity & Web Platform" },
+  { name: "Daring.", location: "London, United Kingdom", work: "Performance Marketing & E-Commerce" },
+  { name: "FLOWCODE", location: "San Francisco, USA", work: "SaaS Product UI & QR Automation" },
+  { name: "Earned", location: "New York, USA", work: "Digital Marketing & Growth Funnels" },
+  { name: "L E V E L S", location: "Kochi, Kerala, India", work: "Fitness SaaS & Mobile App" },
+  { name: "m n m l", location: "Mumbai, India", work: "Shopify Store & Apparel Ads" },
+  { name: "Modern life", location: "Dubai, UAE", work: "Branding & Content Marketing" },
+  { name: "SUSTAIN CO", location: "Amsterdam, Netherlands", work: "SEO & Sustainable D2C Store" },
+  { name: "jump", location: "Tokyo, Japan", work: "Web App & Interactive UI" },
+  { name: "Springboard", location: "Riyadh, Saudi Arabia", work: "EdTech Web & Lead Generation" },
+  { name: "CoastalMedia", location: "Kasaragod, Kerala, India", work: "Digital Marketing & Reels Studio" },
+  { name: "Veli Labs", location: "Kasaragod, Kerala, India", work: "ERP System & Custom Software" },
+];
+
+export const ALL_CLIENT_COMPANIES: ClientRosterItem[] = [
+  ...FEATURED_MARQUEE_CLIENTS,
+  ...CUSTOMER_REVIEWS.filter(
+    (review) =>
+      !FEATURED_MARQUEE_CLIENTS.some(
+        (m) => m.name.toLowerCase() === review.company.toLowerCase(),
+      ),
+  ).map((review) => ({
+    name: review.company,
+    location: review.location,
+    work: review.workType,
+  })),
+];
+
 export const CLIENT_INDUSTRIES = [
   "Cafes, Restaurants & Bakeries",
   "Retail Stores & Supermarkets",

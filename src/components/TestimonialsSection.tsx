@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 interface TestimonialPerson {
   id: string;
   name: string;
-  role: string;
+  location: string;
   quote: string;
   image: string;
   offsetY: number;
@@ -16,7 +17,7 @@ const PEOPLE: TestimonialPerson[] = [
   {
     id: "p1",
     name: "Arjun Nair",
-    role: "Founder, Kalaa Roasters",
+    location: "Kasaragod, Kerala, India",
     quote: "Haberry gave our coffee brand an identity and store that doubled conversions in six weeks.",
     image: "/avatar-3.webp",
     offsetY: 0,
@@ -24,7 +25,7 @@ const PEOPLE: TestimonialPerson[] = [
   {
     id: "p2",
     name: "Elena Vance",
-    role: "Creative Director, Studio K",
+    location: "London, United Kingdom",
     quote: "Rare mix of sharp visual taste and rock-solid engineering speed.",
     image: "/leader-1.webp",
     offsetY: 56,
@@ -32,7 +33,7 @@ const PEOPLE: TestimonialPerson[] = [
   {
     id: "p3",
     name: "Liam Mercer",
-    role: "CEO, LoftTech",
+    location: "San Francisco, USA",
     quote: "Every sprint shipped on time with design polish our customers immediately noticed.",
     image: "/leader-2.webp",
     offsetY: 0,
@@ -40,7 +41,7 @@ const PEOPLE: TestimonialPerson[] = [
   {
     id: "p4",
     name: "Rohan Verma",
-    role: "Co-founder, FlowDesk",
+    location: "Kochi, Kerala, India",
     quote: "They rebuilt our web experience from the ground up and cut bounce rates in half.",
     image: "/avatar-1.webp",
     offsetY: 56,
@@ -48,7 +49,7 @@ const PEOPLE: TestimonialPerson[] = [
   {
     id: "p5",
     name: "Daniel Brooks",
-    role: "Head of Growth, Coastline",
+    location: "New York, USA",
     quote: "Our paid campaigns and landing pages finally speak the same visual language.",
     image: "/leader-4.webp",
     offsetY: 0,
@@ -56,7 +57,7 @@ const PEOPLE: TestimonialPerson[] = [
   {
     id: "p6",
     name: "Siddharth Menon",
-    role: "Product Lead, Nila Health",
+    location: "Kochi, Kerala, India",
     quote: "From brand strategy to Next.js execution, Haberry felt like an in-house team.",
     image: "/leader-3.webp",
     offsetY: 56,
@@ -64,7 +65,7 @@ const PEOPLE: TestimonialPerson[] = [
   {
     id: "p7",
     name: "Henrik Lind",
-    role: "Managing Partner, Nordik",
+    location: "Stockholm, Sweden",
     quote: "Thoughtful architecture, zero fluff, and measurable pipeline growth from month one.",
     image: "/leader-4.webp",
     offsetY: 0,
@@ -72,7 +73,7 @@ const PEOPLE: TestimonialPerson[] = [
   {
     id: "p8",
     name: "Meera Krishnan",
-    role: "Founder, Zoya Studio",
+    location: "Kasaragod, Kerala, India",
     quote: "Our product launch visuals stood out across every channel on day one.",
     image: "/avatar-2.webp",
     offsetY: 56,
@@ -80,7 +81,7 @@ const PEOPLE: TestimonialPerson[] = [
   {
     id: "p9",
     name: "Claire Martin",
-    role: "VP Brand, Bloom Co",
+    location: "Paris, France",
     quote: "Clean systems, fast iterations, and an eye for detail that elevates everything.",
     image: "/leader-1.webp",
     offsetY: 0,
@@ -88,15 +89,15 @@ const PEOPLE: TestimonialPerson[] = [
   {
     id: "p10",
     name: "Marcus Reed",
-    role: "Director, Veli Labs",
-    quote: "Working with a Kasargode studio with global craft was the best decision we made.",
+    location: "Dubai, UAE",
+    quote: "Working with a Kasaragod studio with global craft was the best decision we made.",
     image: "/leader-2.webp",
     offsetY: 56,
   },
   {
     id: "p11",
     name: "Kenji Sato",
-    role: "VP Product, Nexa",
+    location: "Tokyo, Japan",
     quote: "Haberry transformed complex workflows into an effortless digital journey.",
     image: "/leader-6.webp",
     offsetY: 0,
@@ -104,7 +105,7 @@ const PEOPLE: TestimonialPerson[] = [
   {
     id: "p12",
     name: "Amara Okafor",
-    role: "Founder, Solis",
+    location: "Riyadh, Saudi Arabia",
     quote: "Bold creative direction backed by performance metrics that actually matter.",
     image: "/leader-5.webp",
     offsetY: 56,
@@ -112,7 +113,7 @@ const PEOPLE: TestimonialPerson[] = [
   {
     id: "p13",
     name: "Vikram Menon",
-    role: "CEO, Malabar Craft",
+    location: "Calicut, Kerala, India",
     quote: "They built our digital presence into our strongest sales channel.",
     image: "/leader-3.webp",
     offsetY: 0,
@@ -120,7 +121,7 @@ const PEOPLE: TestimonialPerson[] = [
   {
     id: "p14",
     name: "Nadia Kapoor",
-    role: "Head of Design, Aura",
+    location: "Mumbai, India",
     quote: "Consistent craft across every touchpoint from brand book to launch.",
     image: "/avatar-2.webp",
     offsetY: 56,
@@ -163,20 +164,16 @@ export function TestimonialsSection() {
           brands and complete customer journeys.
         </p>
 
-        <button
-          type="button"
-          className="tm-cta"
-          onClick={() => setShowQuote((prev) => !prev)}
-        >
-          Read Success Stories <span aria-hidden="true">&rarr;</span>
-        </button>
+        <Link href="/testimonials" className="tm-cta">
+          Our Happy Customer Feedbacks <span aria-hidden="true">&rarr;</span>
+        </Link>
 
         {showQuote && (
           <blockquote className="tm-quote-box">
             <p>&ldquo;{selectedPerson.quote}&rdquo;</p>
             <footer>
               <strong>{selectedPerson.name}</strong> &mdash;{" "}
-              <span>{selectedPerson.role}</span>
+              <span>{selectedPerson.location}</span>
             </footer>
           </blockquote>
         )}
@@ -212,7 +209,7 @@ export function TestimonialsSection() {
                       }}
                       aria-label={
                         dup === 0
-                          ? `Read testimonial from ${person.name}, ${person.role}`
+                          ? `Read testimonial from ${person.name}, ${person.location}`
                           : undefined
                       }
                     >

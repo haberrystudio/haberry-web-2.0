@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 import { SERVICES } from "@/content/services";
@@ -37,6 +38,13 @@ export function ServicesSection() {
           digital marketing, content creation, and e-commerce sales growth.
         </p>
 
+        <div className="srv-all-wrap" data-reveal="next">
+          <Link href="/services" className="srv-all-link">
+            <span>View all services &amp; how we deliver</span>
+            <span aria-hidden="true">&rarr;</span>
+          </Link>
+        </div>
+
         {/* Original 5-card Fanned Horizontal Arc */}
         <div className="srv-deck-viewport" data-reveal="middle">
           <div className="srv-deck" role="list">
@@ -64,8 +72,8 @@ export function ServicesSection() {
                         <span>{service.subtitle}</span>
                       </div>
 
-                      <a
-                        href="mailto:haberrydigital@gmail.com"
+                      <Link
+                        href={`/services/${service.slug}`}
                         className="srv-get-started"
                         onClick={(e) => e.stopPropagation()}
                       >
@@ -73,7 +81,7 @@ export function ServicesSection() {
                         <span className="srv-gs-arrow" aria-hidden="true">
                           &#8599;
                         </span>
-                      </a>
+                      </Link>
                     </div>
 
                     <div className="srv-card-art">

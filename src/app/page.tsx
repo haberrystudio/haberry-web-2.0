@@ -656,12 +656,12 @@ export default function Home() {
         </div>
 
         <div className="clients-cta-wrap" data-reveal="last">
-          <a href="#works" className="clients-cta">
+          <Link href="/clients" className="clients-cta">
             <span>See our clients</span>
             <span className="clients-cta-box" aria-hidden="true">
               &rarr;
             </span>
-          </a>
+          </Link>
         </div>
       </section>
 

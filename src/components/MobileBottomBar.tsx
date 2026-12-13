@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useConsultModal } from "@/components/ConsultModalContext";
 
@@ -33,7 +32,6 @@ const QUICK_REPLIES = [
 ] as const;
 
 export function MobileBottomBar() {
-  const pathname = usePathname();
   const { riaOpen: chatOpen, closeRiaChat, toggleRiaChat } = useConsultModal();
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -162,7 +160,7 @@ export function MobileBottomBar() {
                 </button>
               ))}
               <Link
-                href={pathname === "/" ? "#contact" : "/#contact"}
+                href="/contact"
                 className="mobile-chat-chip mobile-chat-chip-cta"
                 onClick={closeRiaChat}
               >

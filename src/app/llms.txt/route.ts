@@ -19,7 +19,7 @@ export function GET() {
     `- [Clients & Works](${site.url}/clients): 100+ happy customers and software/marketing work types.`,
     `- [Happy Customer Feedbacks](${site.url}/testimonials): 105+ client reviews across Kerala, India, Gulf, US, UK, Europe & Asia.`,
     `- [Tools We Use](${site.url}/tools): Complete 25-tool marketing, design, and engineering stack.`,
-    `- [Contact](${homepage}#contact): Project inquiries.`,
+    `- [Contact](${site.url}/contact): WhatsApp, phone, email, Kasaragod office address, and project inquiries.`,
     `- [Email ${site.email}](mailto:${site.email}): Contact Haberry Studio by email.`,
     `- [Call ${site.phone}](tel:${site.phone}): Contact Haberry Studio by phone.`,
     "",

@@ -58,9 +58,10 @@ export function ViewportReveal() {
         .forEach((element) => observer?.observe(element));
     }
 
-    observe();
+    const timer = window.setTimeout(observe, 120);
     motion.addEventListener("change", observe);
     return () => {
+      window.clearTimeout(timer);
       observer?.disconnect();
       motion.removeEventListener("change", observe);
       window.removeEventListener("scroll", checkCurtain);

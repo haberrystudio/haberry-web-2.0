@@ -14,5 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/tools` },
     { url: `${site.url}/clients` },
     { url: `${site.url}/testimonials` },
+    { url: `${site.url}/contact` },
   ];
 }

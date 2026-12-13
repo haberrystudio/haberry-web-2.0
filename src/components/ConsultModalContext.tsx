@@ -60,6 +60,29 @@ export function OpenConsultModalButton({
   );
 }
 
+export function OpenRiaChatButton({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  const { openRiaChat } = useConsultModal();
+
+  return (
+    <button
+      type="button"
+      data-ria-trigger="true"
+      className={
+        className ? `consult-trigger-btn ${className}` : "consult-trigger-btn"
+      }
+      onClick={openRiaChat}
+    >
+      {children}
+    </button>
+  );
+}
+
 const VARIANT_COPY: Record<
   ConsultModalVariant,
   { badge: string; subtitle: string }
@@ -135,6 +158,11 @@ export function ConsultModalProvider({ children }: { children: ReactNode }) {
     };
   }, [open]);
 
+  const formattedNumber = `${countryCode.trim() || "+91"} ${phone.trim()}`;
+  const whatsappText = encodeURIComponent(
+    `Hi Haberry Studio!${name.trim() ? ` I'm ${name.trim()}.` : ""} Please call me back at ${formattedNumber} for a ${variant === "strategy" ? "free strategy call" : "project consultation"}.`,
+  );
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const digitsOnly = phone.replace(/\D/g, "");
@@ -143,6 +171,11 @@ export function ConsultModalProvider({ children }: { children: ReactNode }) {
       return;
     }
     setError("");
+    window.open(
+      `https://wa.me/918590186881?text=${whatsappText}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
     setSubmitted(true);
   };
 
@@ -156,10 +189,6 @@ export function ConsultModalProvider({ children }: { children: ReactNode }) {
   };
 
   const copy = VARIANT_COPY[variant];
-  const formattedNumber = `${countryCode.trim() || "+91"} ${phone.trim()}`;
-  const whatsappText = encodeURIComponent(
-    `Hi Haberry Studio!${name.trim() ? ` I'm ${name.trim()}.` : ""} Please call me back at ${formattedNumber} for a ${variant === "strategy" ? "free strategy call" : "project consultation"}.`,
-  );
 
   return (
     <ConsultModalContext.Provider

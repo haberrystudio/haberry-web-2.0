@@ -6,10 +6,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const NAV_LINKS = [
-  { hash: "#home", label: "Home" },
-  { hash: "#services", label: "Services" },
-  { hash: "#works", label: "Works" },
-  { hash: "#contact", label: "Contact" },
+  { hash: "#home", route: "/", label: "Home" },
+  { hash: "#services", route: "/services", label: "Services" },
+  { hash: "#works", route: "/#works", label: "Works" },
+  { hash: "/contact", route: "/contact", label: "Contact" },
 ] as const;
 
 export function Navbar() {
@@ -75,9 +75,14 @@ export function Navbar() {
 
         <nav aria-label="Main navigation">
           {NAV_LINKS.map((item) => {
-            const href = isHome ? item.hash : item.hash === "#home" ? "/" : `/${item.hash}`;
+            const href =
+              item.hash === "/contact"
+                ? "/contact"
+                : isHome
+                  ? item.hash
+                  : item.route;
             return (
-              <Link key={item.hash} href={href}>
+              <Link key={item.label} href={href}>
                 {item.label}
               </Link>
             );
@@ -154,10 +159,15 @@ export function Navbar() {
         aria-hidden={!menuOpen}
       >
         {NAV_LINKS.map((item) => {
-          const href = isHome ? item.hash : item.hash === "#home" ? "/" : `/${item.hash}`;
+          const href =
+            item.hash === "/contact"
+              ? "/contact"
+              : isHome
+                ? item.hash
+                : item.route;
           return (
             <Link
-              key={item.hash}
+              key={item.label}
               href={href}
               className="mobile-dropdown-link"
               onClick={() => setMenuOpen(false)}

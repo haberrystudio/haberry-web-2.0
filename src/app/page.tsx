@@ -13,6 +13,7 @@ import { Navbar } from "@/components/Navbar";
 import { OurTeamSection } from "@/components/OurTeamSection";
 import { OurWorksSection } from "@/components/OurWorksSection";
 import { ServicesSection } from "@/components/ServicesSection";
+import { StudioMapSection } from "@/components/StudioMapSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { WhatWeMakeSection } from "@/components/WhatWeMakeSection";
 
@@ -667,6 +668,9 @@ export default function Home() {
       <TestimonialsSection />
       <OurTeamSection />
       <FaqSection />
+
+      <StudioMapSection />
+
       <ContactSection />
       <Footer />
     </main>

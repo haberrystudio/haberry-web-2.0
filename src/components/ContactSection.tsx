@@ -2,15 +2,32 @@
 
 import { useState, type FormEvent } from "react";
 
+function buildContactWhatsAppUrl(name: string, email: string, whatsapp: string) {
+  const details = [
+    name.trim() ? `Name: ${name.trim()}` : "",
+    email.trim() ? `Email: ${email.trim()}` : "",
+    whatsapp.trim() ? `WhatsApp: ${whatsapp.trim()}` : "",
+  ].filter(Boolean);
+
+  const message =
+    details.length > 0
+      ? `Hi Haberry Studio!\n${details.join("\n")}`
+      : "Hi Haberry Studio! I'd like to discuss a project.";
+
+  return `https://wa.me/918590186881?text=${encodeURIComponent(message)}`;
+}
+
 export function ContactSection() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
+  const whatsappUrl = buildContactWhatsAppUrl(name, email, whatsapp);
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     setSubmitted(true);
   };
 
@@ -93,10 +110,17 @@ export function ContactSection() {
           {submitted ? (
             <div className="contact-success" role="status">
               <p>
-                Thanks, <strong>{name}</strong>! We received your inquiry for{" "}
-                <strong>{email}</strong> and our Kasargode team will get back to
-                you shortly.
+                Opening WhatsApp{name.trim() ? ` for ${name.trim()}` : ""} with
+                your details. Our Kasaragod team will reply right away!
               </p>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-submit-btn"
+              >
+                Open WhatsApp
+              </a>
               <button
                 type="button"
                 className="contact-submit-btn"
@@ -116,10 +140,9 @@ export function ContactSection() {
                 <input
                   type="text"
                   name="name"
-                  required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Your Name*"
+                  placeholder="Your Name"
                   aria-label="Your Name"
                 />
               </label>
@@ -128,10 +151,9 @@ export function ContactSection() {
                 <input
                   type="email"
                   name="email"
-                  required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Email*"
+                  placeholder="Email"
                   aria-label="Email"
                 />
               </label>

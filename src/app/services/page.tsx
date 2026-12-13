@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { OpenConsultModalButton } from "@/components/ConsultModalContext";
 import { Footer } from "@/components/Footer";
-import { MobileBottomBar } from "@/components/MobileBottomBar";
 import { Navbar } from "@/components/Navbar";
 import { ServicesDirectory } from "@/components/ServicesDirectory";
 import { site } from "@/lib/site";
@@ -111,7 +110,6 @@ export default function ServicesPage() {
       </section>
 
       <Footer />
-      <MobileBottomBar />
     </main>
   );
 }

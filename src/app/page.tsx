@@ -9,7 +9,6 @@ import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import { HeroCurtainReveal } from "@/components/HeroCurtainReveal";
 import { InteractiveGlobe } from "@/components/InteractiveGlobe";
-import { MobileBottomBar } from "@/components/MobileBottomBar";
 import { Navbar } from "@/components/Navbar";
 import { OurTeamSection } from "@/components/OurTeamSection";
 import { OurWorksSection } from "@/components/OurWorksSection";
@@ -177,7 +176,7 @@ export default function Home() {
         </div>
 
         {/* Floating social-proof pill */}
-        <div className="hero-proof-pill" aria-label="Client trust metric">
+        <Link href="/clients" className="hero-proof-pill" aria-label="View our 100+ clients">
           <div className="proof-avatars" aria-hidden="true">
             <span className="avatar av-1">
               <Image
@@ -211,7 +210,7 @@ export default function Home() {
             <strong>100+</strong>
             <span>Clients</span>
           </div>
-        </div>
+        </Link>
 
         {/* Left glass card with 3D Earth globe */}
         <aside className="hero-studio-card" id="studio" aria-label="About Haberry">
@@ -670,7 +669,6 @@ export default function Home() {
       <FaqSection />
       <ContactSection />
       <Footer />
-      <MobileBottomBar />
     </main>
   );
 }

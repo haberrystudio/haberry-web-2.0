@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useConsultModal } from "@/components/ConsultModalContext";
 
 interface ChatMessage {
   id: string;
@@ -33,7 +34,7 @@ const QUICK_REPLIES = [
 
 export function MobileBottomBar() {
   const pathname = usePathname();
-  const [chatOpen, setChatOpen] = useState(false);
+  const { riaOpen: chatOpen, closeRiaChat, toggleRiaChat } = useConsultModal();
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: "welcome",
@@ -43,20 +44,29 @@ export function MobileBottomBar() {
   ]);
   const [draft, setDraft] = useState("");
   const chatWrapRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const nextIdRef = useRef(0);
 
   useEffect(() => {
     if (!chatOpen) return;
 
+    if (window.innerWidth > 768) {
+      window.setTimeout(() => {
+        inputRef.current?.focus();
+      }, 40);
+    }
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setChatOpen(false);
+      if (e.key === "Escape") closeRiaChat();
     };
     const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("[data-ria-trigger]")) return;
       if (
         chatWrapRef.current &&
-        !chatWrapRef.current.contains(e.target as Node)
+        !chatWrapRef.current.contains(target)
       ) {
-        setChatOpen(false);
+        closeRiaChat();
       }
     };
 
@@ -66,7 +76,7 @@ export function MobileBottomBar() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [chatOpen]);
+  }, [chatOpen, closeRiaChat]);
 
   const sendMessage = (text: string, presetReply?: string) => {
     const trimmed = text.trim();
@@ -114,7 +124,7 @@ export function MobileBottomBar() {
                 type="button"
                 className="mobile-chatbot-close"
                 aria-label="Close chat"
-                onClick={() => setChatOpen(false)}
+                onClick={closeRiaChat}
               >
                 <svg
                   viewBox="0 0 20 20"
@@ -154,7 +164,7 @@ export function MobileBottomBar() {
               <Link
                 href={pathname === "/" ? "#contact" : "/#contact"}
                 className="mobile-chat-chip mobile-chat-chip-cta"
-                onClick={() => setChatOpen(false)}
+                onClick={closeRiaChat}
               >
                 Go to Contact &#8599;
               </Link>
@@ -168,6 +178,7 @@ export function MobileBottomBar() {
               }}
             >
               <input
+                ref={inputRef}
                 type="text"
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
@@ -187,7 +198,7 @@ export function MobileBottomBar() {
           aria-label={chatOpen ? "Close chat with Ria" : "Chat with Ria"}
           aria-expanded={chatOpen}
           aria-controls="mobile-chatbot-panel"
-          onClick={() => setChatOpen((prev) => !prev)}
+          onClick={toggleRiaChat}
         >
           {chatOpen ? (
             <svg

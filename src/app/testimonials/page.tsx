@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { OpenConsultModalButton } from "@/components/ConsultModalContext";
 import { Footer } from "@/components/Footer";
-import { MobileBottomBar } from "@/components/MobileBottomBar";
 import { Navbar } from "@/components/Navbar";
 import { TestimonialsDirectory } from "@/components/TestimonialsDirectory";
 import { CUSTOMER_REVIEWS } from "@/content/testimonials";
@@ -125,7 +124,6 @@ export default function TestimonialsPage() {
       </section>
 
       <Footer />
-      <MobileBottomBar />
     </main>
   );
 }

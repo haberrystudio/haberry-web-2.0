@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useConsultModal } from "@/components/ConsultModalContext";
 
 interface FaqItem {
   id: string;
@@ -50,6 +51,7 @@ const FAQS: FaqItem[] = [
 
 export function FaqSection() {
   const [openId, setOpenId] = useState<string>(FAQS[0].id);
+  const { openRiaChat } = useConsultModal();
 
   return (
     <section className="faq-section" id="faq" aria-labelledby="faq-title">
@@ -91,12 +93,14 @@ export function FaqSection() {
               with our creative leads.
             </p>
 
-            <a
-              href="mailto:haberrydigital@gmail.com"
+            <button
+              type="button"
               className="faq-chat-btn"
+              data-ria-trigger="true"
+              onClick={openRiaChat}
             >
               Start a chat <span aria-hidden="true">&rsaquo;</span>
-            </a>
+            </button>
           </div>
         </div>
 

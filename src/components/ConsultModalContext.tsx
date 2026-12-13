@@ -16,6 +16,10 @@ export type ConsultModalVariant = "project" | "strategy";
 interface ConsultModalContextValue {
   openConsultModal: (variant?: ConsultModalVariant) => void;
   closeConsultModal: () => void;
+  riaOpen: boolean;
+  openRiaChat: () => void;
+  closeRiaChat: () => void;
+  toggleRiaChat: () => void;
 }
 
 const ConsultModalContext = createContext<ConsultModalContextValue | null>(
@@ -72,6 +76,7 @@ const VARIANT_COPY: Record<
 
 export function ConsultModalProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [riaOpen, setRiaOpen] = useState(false);
   const [variant, setVariant] = useState<ConsultModalVariant>("project");
   const [name, setName] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
@@ -92,6 +97,18 @@ export function ConsultModalProvider({ children }: { children: ReactNode }) {
 
   const closeConsultModal = useCallback(() => {
     setOpen(false);
+  }, []);
+
+  const openRiaChat = useCallback(() => {
+    setRiaOpen(true);
+  }, []);
+
+  const closeRiaChat = useCallback(() => {
+    setRiaOpen(false);
+  }, []);
+
+  const toggleRiaChat = useCallback(() => {
+    setRiaOpen((prev) => !prev);
   }, []);
 
   useEffect(() => {
@@ -146,7 +163,14 @@ export function ConsultModalProvider({ children }: { children: ReactNode }) {
 
   return (
     <ConsultModalContext.Provider
-      value={{ openConsultModal, closeConsultModal }}
+      value={{
+        openConsultModal,
+        closeConsultModal,
+        riaOpen,
+        openRiaChat,
+        closeRiaChat,
+        toggleRiaChat,
+      }}
     >
       {children}
 

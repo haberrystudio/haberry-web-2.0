@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ClientsShowcase } from "@/components/ClientsShowcase";
 import { OpenConsultModalButton } from "@/components/ConsultModalContext";
 import { Footer } from "@/components/Footer";
-import { MobileBottomBar } from "@/components/MobileBottomBar";
 import { Navbar } from "@/components/Navbar";
 import { CLIENT_TRUST_METRICS } from "@/content/clients";
 import { site } from "@/lib/site";
@@ -131,7 +130,6 @@ export default function ClientsPage() {
       </section>
 
       <Footer />
-      <MobileBottomBar />
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { ConsultModalProvider } from "@/components/ConsultModalContext";
+import { MobileBottomBar } from "@/components/MobileBottomBar";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ViewportReveal } from "@/components/ViewportReveal";
 import { site } from "@/lib/site";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SmoothScroll />
           {children}
           <ViewportReveal />
+          <MobileBottomBar />
         </ConsultModalProvider>
         {GTM_ID && (
           <Script id="google-tag-manager" strategy="lazyOnload">

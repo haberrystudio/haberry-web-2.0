@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { OpenConsultModalButton } from "@/components/ConsultModalContext";
 import { Footer } from "@/components/Footer";
-import { MobileBottomBar } from "@/components/MobileBottomBar";
 import { Navbar } from "@/components/Navbar";
 import { SERVICE_CATALOG, getServiceBySlug } from "@/content/services";
 import { site } from "@/lib/site";
@@ -267,7 +266,6 @@ export default function ServiceDetailPage({
         <ServiceDetailContent params={params} />
       </Suspense>
       <Footer />
-      <MobileBottomBar />
     </main>
   );
 }

@@ -1,8 +1,11 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 export function ViewportReveal() {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
 
@@ -62,7 +65,7 @@ export function ViewportReveal() {
       motion.removeEventListener("change", observe);
       window.removeEventListener("scroll", checkCurtain);
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

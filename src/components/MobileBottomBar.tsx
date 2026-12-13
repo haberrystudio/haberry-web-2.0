@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 interface ChatMessage {
@@ -30,6 +32,7 @@ const QUICK_REPLIES = [
 ] as const;
 
 export function MobileBottomBar() {
+  const pathname = usePathname();
   const [chatOpen, setChatOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -148,13 +151,13 @@ export function MobileBottomBar() {
                   {item.label}
                 </button>
               ))}
-              <a
-                href="#contact"
+              <Link
+                href={pathname === "/" ? "#contact" : "/#contact"}
                 className="mobile-chat-chip mobile-chat-chip-cta"
                 onClick={() => setChatOpen(false)}
               >
                 Go to Contact &#8599;
-              </a>
+              </Link>
             </div>
 
             <form

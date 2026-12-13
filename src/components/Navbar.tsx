@@ -1,16 +1,20 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const NAV_LINKS = [
-  { href: "#home", label: "Home" },
-  { href: "#services", label: "Services" },
-  { href: "#works", label: "Works" },
-  { href: "#contact", label: "Contact" },
+  { hash: "#home", label: "Home" },
+  { hash: "#services", label: "Services" },
+  { hash: "#works", label: "Works" },
+  { hash: "#contact", label: "Contact" },
 ] as const;
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const navWrapRef = useRef<HTMLDivElement>(null);
@@ -53,9 +57,9 @@ export function Navbar() {
   return (
     <div ref={navWrapRef}>
       <header className={`studio-header${scrolled ? " is-scrolled" : ""}`}>
-        <a
+        <Link
           className="studio-logo"
-          href="#home"
+          href={isHome ? "#home" : "/"}
           aria-label="Haberry Studio home"
           onClick={() => setMenuOpen(false)}
         >
@@ -67,14 +71,17 @@ export function Navbar() {
             preload
             className="studio-wordmark-img"
           />
-        </a>
+        </Link>
 
         <nav aria-label="Main navigation">
-          {NAV_LINKS.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const href = isHome ? item.hash : item.hash === "#home" ? "/" : `/${item.hash}`;
+            return (
+              <Link key={item.hash} href={href}>
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="studio-actions">
@@ -144,20 +151,23 @@ export function Navbar() {
         aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
       >
-        {NAV_LINKS.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            className="mobile-dropdown-link"
-            onClick={() => setMenuOpen(false)}
-            tabIndex={menuOpen ? 0 : -1}
-          >
-            <span>{item.label}</span>
-            <span className="mobile-dropdown-arrow" aria-hidden="true">
-              &#8599;
-            </span>
-          </a>
-        ))}
+        {NAV_LINKS.map((item) => {
+          const href = isHome ? item.hash : item.hash === "#home" ? "/" : `/${item.hash}`;
+          return (
+            <Link
+              key={item.hash}
+              href={href}
+              className="mobile-dropdown-link"
+              onClick={() => setMenuOpen(false)}
+              tabIndex={menuOpen ? 0 : -1}
+            >
+              <span>{item.label}</span>
+              <span className="mobile-dropdown-arrow" aria-hidden="true">
+                &#8599;
+              </span>
+            </Link>
+          );
+        })}
       </nav>
     </div>
   );

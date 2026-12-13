@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { POPULAR_TOOLS, getToolLogoSrc } from "@/content/tools";
 import { site } from "@/lib/site";
 import { ContactSection } from "@/components/ContactSection";
 import { FaqSection } from "@/components/FaqSection";
@@ -34,36 +36,13 @@ const CLIENT_ROW_TWO = [
   { id: "coastal", name: "CoastalMedia", style: "mint-mark" },
 ] as const;
 
-const POPULAR_TOOLS = [
-  { name: "Meta Ads", logo: "logos/meta-icon" },
-  { name: "Google Ads", logo: "logos/google-ads" },
-  { name: "Gmail", logo: "logos/google-gmail" },
-  { name: "Instagram", logo: "logos/instagram-icon" },
-  { name: "ChatGPT", logo: "simple-icons/openai" },
-  { name: "Claude", logo: "simple-icons/claude", color: "D97757" },
-  { name: "Figma", logo: "logos/figma" },
-  { name: "Antigravity", logo: "https://svgl.app/library/antigravity.svg" },
-  { name: "SEO Tools", logo: "lucide/search-check", color: "123A61" },
-  { name: "Google Search Console", logo: "logos/google-search-console" },
-  { name: "Google Analytics", logo: "logos/google-analytics" },
-  { name: "CapCut", logo: "arcticons/capcut" },
-  { name: "Adobe Premiere Pro", logo: "logos/adobe-premiere" },
-  { name: "After Effects", logo: "logos/adobe-after-effects" },
-  { name: "Photoshop", logo: "logos/adobe-photoshop" },
-];
-
-const MORE_TOOLS = [
-  { name: "Canva", logo: "https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/canva.svg" },
-  { name: "Google Drive", logo: "logos/google-drive" },
-  { name: "Google Sheets", logo: "https://svgl.app/library/google-sheets.svg" },
-  { name: "ElevenLabs", logo: "simple-icons/elevenlabs" },
-  { name: "Shopify", logo: "logos/shopify" },
-  { name: "Next.js", logo: "logos/nextjs-icon" },
-  { name: "React", logo: "logos/react" },
-  { name: "GitHub", logo: "logos/github-icon" },
-  { name: "Vercel", logo: "logos/vercel-icon" },
-  { name: "Cloudflare", logo: "logos/cloudflare-icon" },
-];
+function ToolLogo({ name, logo, color }: { name: string; logo: string; color?: string }) {
+  return (
+    <li title={name}>
+      <Image src={getToolLogoSrc(logo, color)} alt={name} width={28} height={28} unoptimized />
+    </li>
+  );
+}
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -128,18 +107,6 @@ const structuredData = {
     },
   ],
 };
-
-function ToolLogo({ name, logo, color }: { name: string; logo: string; color?: string }) {
-  const source = logo.startsWith("https://")
-    ? logo
-    : `https://api.iconify.design/${logo}.svg?color=%23${color ?? "111827"}`;
-
-  return (
-    <li title={name}>
-      <Image src={source} alt={name} width={28} height={28} unoptimized />
-    </li>
-  );
-}
 
 export default function Home() {
   return (
@@ -424,15 +391,10 @@ export default function Home() {
             <ul className="supported-tools">
               {POPULAR_TOOLS.map((tool) => <ToolLogo key={tool.name} {...tool} />)}
             </ul>
-            <details className="supported-more">
-              <summary className="supported-view-more">
-                <span className="supported-more-closed">View more</span>
-                <span className="supported-more-open">View less</span>
-              </summary>
-              <ul className="supported-tools" aria-label="More tools">
-                {MORE_TOOLS.map((tool) => <ToolLogo key={tool.name} {...tool} />)}
-              </ul>
-            </details>
+            <Link href="/tools" className="supported-view-more">
+              <span>View more</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
           </div>
 
           <div className="supported-results" data-reveal="next">

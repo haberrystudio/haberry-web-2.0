@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const FOOTER_DOODLES = [
   {
@@ -97,9 +98,9 @@ export function Footer() {
         </div>
       </div>
 
-      <a className="footer-wordmark" data-reveal="rise" href="#home" aria-label="Haberry Studio home">
+      <Link className="footer-wordmark" data-reveal="rise" href="/" aria-label="Haberry Studio home">
         Haberry Studio<span aria-hidden="true">✦</span>
-      </a>
+      </Link>
       <Image
         src="/footer-foreground.webp"
         alt=""

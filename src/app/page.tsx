@@ -4,6 +4,7 @@ import Link from "next/link";
 import { POPULAR_TOOLS, getToolLogoSrc } from "@/content/tools";
 import { site } from "@/lib/site";
 import { ContactSection } from "@/components/ContactSection";
+import { OpenConsultModalButton } from "@/components/ConsultModalContext";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import { HeroCurtainReveal } from "@/components/HeroCurtainReveal";
@@ -374,9 +375,9 @@ export default function Home() {
                 With Haberry
               </span>
             </div>
-            <a href="mailto:haberrydigital@gmail.com">
+            <OpenConsultModalButton variant="project">
               START A PROJECT <span aria-hidden="true">&#8599;</span>
-            </a>
+            </OpenConsultModalButton>
           </div>
         </div>
       </section>
@@ -471,7 +472,9 @@ export default function Home() {
           <InteractiveGlobe />
           <h2 id="global-reach-title">Grow beyond<br />borders with Haberry</h2>
           <p>Reach new customers with a distinctive brand, an online store, and campaigns built for your next market.</p>
-          <a href="mailto:haberrydigital@gmail.com">Start a project <span aria-hidden="true">&rarr;</span></a>
+          <OpenConsultModalButton variant="project">
+            Start a project <span aria-hidden="true">&rarr;</span>
+          </OpenConsultModalButton>
         </div>
       </section>
 
@@ -496,12 +499,12 @@ export default function Home() {
             {" "}<a className="agency-inline-link" href="#works">our design work</a> or see
             {" "}<a className="agency-inline-link" href="#process">how we run a project</a>.
           </p>
-          <a className="agency-cta" href="mailto:haberrydigital@gmail.com">
+          <OpenConsultModalButton className="agency-cta" variant="strategy">
             <span className="agency-cta-pill">Get a Free Strategy Call</span>
             <span className="agency-cta-arrow" aria-hidden="true">
               &#8599;
             </span>
-          </a>
+          </OpenConsultModalButton>
         </div>
       </section>
           </>

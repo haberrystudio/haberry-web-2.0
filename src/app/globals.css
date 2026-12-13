@@ -852,7 +852,7 @@ body {
   color: var(--muted);
 }
 
-.hero-footer-panel a {
+.hero-footer-panel :is(a, .consult-trigger-btn) {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -863,7 +863,7 @@ body {
   transition: text-decoration-color 0.18s ease;
 }
 
-.hero-footer-panel a:hover {
+.hero-footer-panel :is(a, .consult-trigger-btn):hover {
   text-decoration-color: var(--ink);
 }
 
@@ -1605,7 +1605,7 @@ body {
   line-height: 1.5;
 }
 
-.global-reach a {
+.global-reach :is(a, .consult-trigger-btn) {
   display: inline-flex;
   align-items: center;
   gap: 1.1em;
@@ -1617,7 +1617,7 @@ body {
   font-weight: 600;
 }
 
-.global-reach a:is(:hover, :focus-visible) {
+.global-reach :is(a, .consult-trigger-btn):is(:hover, :focus-visible) {
   background: #214763;
   border-color: white;
 }
@@ -4620,5 +4620,244 @@ body {
 
   .clients-industry-pills {
     justify-content: flex-start;
+  }
+}
+
+/* Trigger reset for modal buttons reusing link/CTA classes */
+.consult-trigger-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Free Consultation / Start a Project Modal */
+.consult-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 19, 26, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: consultBackdropIn 0.2s ease both;
+}
+
+.consult-modal-card {
+  position: relative;
+  width: min(100%, 500px);
+  padding: clamp(24px, 4.2vw, 38px);
+  border-radius: 26px;
+  border: 1.5px solid rgba(35, 23, 13, 0.24);
+  background:
+    radial-gradient(ellipse 70% 54% at 88% 12%, rgba(255, 255, 255, 0.62) 0%, transparent 72%),
+    linear-gradient(142deg, #fff5e8 0%, #f5d8b4 54%, #e8b37b 100%);
+  color: #1d140c;
+  box-shadow: 0 30px 70px rgba(15, 16, 24, 0.34);
+  animation: consultCardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.consult-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.consult-modal-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #0a4ca8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.consult-modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid #1d140c;
+  background: #ffffff;
+  color: #1d140c;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.consult-modal-close svg {
+  width: 17px;
+  height: 17px;
+}
+
+.consult-modal-close:hover {
+  transform: scale(1.06);
+  background: #fff9f2;
+}
+
+.consult-modal-heading {
+  margin-top: 20px;
+  font-size: clamp(30px, 4.4vw, 42px);
+  font-weight: 850;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: #1d140c;
+}
+
+.consult-modal-subtitle {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #4a3523;
+}
+
+.consult-modal-form {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.consult-modal-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  border-radius: 16px;
+  border: 1.5px solid #1d140c;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  color: #16181a;
+  outline: none;
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.consult-modal-input::placeholder {
+  color: #8c7b6b;
+}
+
+.consult-modal-input:focus {
+  border-color: #0959c8;
+  box-shadow: 0 0 0 3px rgba(27, 121, 236, 0.2);
+}
+
+.consult-modal-phone-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.consult-modal-code {
+  width: 78px;
+  flex-shrink: 0;
+  padding: 0 10px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.consult-modal-phone {
+  flex: 1;
+  min-width: 0;
+}
+
+.consult-modal-error {
+  font-size: 13px;
+  font-weight: 600;
+  color: #991b1b;
+}
+
+.consult-modal-submit-wrap {
+  margin-top: 6px;
+}
+
+.consult-modal-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 122px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  border: 0;
+  background: #1d140c;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.consult-modal-submit:hover {
+  background: #000000;
+  transform: translateY(-1px);
+}
+
+.consult-modal-success {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1.5px solid #1d140c;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.consult-modal-success p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #1d140c;
+}
+
+.consult-modal-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.consult-modal-done-btn {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1.5px solid #1d140c;
+  background: #ffffff;
+  color: #1d140c;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+@keyframes consultBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes consultCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }

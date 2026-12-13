@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OpenConsultModalButton } from "@/components/ConsultModalContext";
 import { Footer } from "@/components/Footer";
 import { MobileBottomBar } from "@/components/MobileBottomBar";
 import { Navbar } from "@/components/Navbar";
@@ -92,12 +93,12 @@ export default function ToolsPage() {
             </a>{" "}
             to start your project with Haberry Studio.
           </p>
-          <Link className="agency-cta" href="/#contact">
+          <OpenConsultModalButton className="agency-cta" variant="project">
             <span className="agency-cta-pill">Start Your Project</span>
             <span className="agency-cta-arrow" aria-hidden="true">
               &#8599;
             </span>
-          </Link>
+          </OpenConsultModalButton>
         </div>
       </section>
 

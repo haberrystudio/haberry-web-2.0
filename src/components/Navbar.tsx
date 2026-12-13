@@ -87,7 +87,9 @@ export function Navbar() {
         <div className="studio-actions">
           <a
             className="studio-contact"
-            href="mailto:haberrydigital@gmail.com"
+            href="https://wa.me/918590186881"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             Let&rsquo;s talk <span aria-hidden="true">&rarr;</span>
           </a>

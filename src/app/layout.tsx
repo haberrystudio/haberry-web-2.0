@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { ConsultModalProvider } from "@/components/ConsultModalContext";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ViewportReveal } from "@/components/ViewportReveal";
 import { site } from "@/lib/site";
@@ -39,9 +40,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
-        <SmoothScroll />
-        {children}
-        <ViewportReveal />
+        <ConsultModalProvider>
+          <SmoothScroll />
+          {children}
+          <ViewportReveal />
+        </ConsultModalProvider>
         {GTM_ID && (
           <Script id="google-tag-manager" strategy="lazyOnload">
             {`
